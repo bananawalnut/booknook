@@ -1,0 +1,42 @@
+{
+  "schema": "booknook.passive-reading-history-evidence.v1",
+  "candidate_app_build": "2026112801",
+  "baseline_commit": "3f1806a22f441bb38ae091d3052f967515d4c11e",
+  "gui_reproduction": {
+    "stock_build": "2026112503",
+    "fixture_sha256": "d05158ee3a5bf419e3e6cab8761d7996684fad4345e8e5753454f45a355c7ffb",
+    "before": {
+      "books": 1,
+      "passes": 0,
+      "notebooks": 0
+    },
+    "after_restore_without_explicit_open": {
+      "books": 1,
+      "passes": 1,
+      "notebooks": 1,
+      "revision": 2
+    }
+  },
+  "runtime_regression": {
+    "baseline_exit": 133,
+    "candidate_exit": 0,
+    "comparison_receipt_sha256": "c261ef2575f384456c6a729d44ab7387bbe1a3f987f7232d9028aef16c203cfa",
+    "native_library_sha256": "afb84419f5e2db203a782ab4d3c009477e47dd076969934a384d3e650ff62e66",
+    "coverage": [
+      "Catalog-only restore leaves passes and notebooks empty at revision 1",
+      "Cold startup preserves unread history and revision",
+      "An explicit open creates the first reading pass",
+      "Mixed read/unread catalog resumes an existing notebook",
+      "Tied reading-pass starts select the same notebook as the core",
+      "Prior startup failure/retry and saved Unicode recovery checks"
+    ]
+  },
+  "source_sha256": {
+    "tests/DeskStartupAcceptance.swift": "2bf43614cdb9e6c6128f02002ded8096baa42ce4e69c2c53b452fb2dbdf6da07",
+    "apps/apple/BookNook/Models.swift": "6c23c38bfb22ef697b33ef7f174b336302aeec41a7212f4badb8e79ef8f8180a",
+    "apps/apple/BookNook/BookNookApp.swift": "e5af8f0bc259b528118d5895adb95c0a52dbcff1e501baf30c9d34c5ebc5eba3"
+  },
+  "sdk_and_ontology_contract_changes": false,
+  "distribution": "Source candidate; public SDK 0.4.1 and next native preview publication pending",
+  "physical_device_qualification": false
+}

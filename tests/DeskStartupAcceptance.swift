@@ -27,6 +27,7 @@ private final class StartupFailureProbe: @unchecked Sendable {
 @MainActor func testDeskStartup() async throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent("booknook-startup-" + UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: root) }
+    try await testPassiveReadingHistory(in: root.appendingPathComponent("passive"))
     let probe = StartupOpenProbe()
     let repository = DeskRepository(directory: root, openServices: { try probe.open($0, $1) })
     let model = DeskModel(repository: repository)
@@ -86,4 +87,41 @@ private final class StartupFailureProbe: @unchecked Sendable {
     let afterRetry = try Data(contentsOf: moved)
     precondition(afterRetry == retained)
     print("Desk startup: held native open leaves actor/UI available, concurrent windows/consumer share one open, canceled waiter cannot start a replacement, saved Unicode survives reopen, completed failure permits one explicit retry, and unreadable recovery retains its original, blocks save completion and supports recovery retry.")
+}
+
+@MainActor private func testPassiveReadingHistory(in root: URL) async throws {
+    let source = DeskModel(repository: DeskRepository(directory: root.appendingPathComponent("source")))
+    await source.open()
+    try await source.perform(["op": "import_goodreads", "at": 1,
+                              "csv": "Book Id,Title,Author,Exclusive Shelf\n42,A Unread,QA,to-read\n43,Z With History,QA,to-read\n"])
+    precondition(source.books.count == 2 && source.state!.notebooks.isEmpty && source.state!.passes.isEmpty)
+    let unreadArchive = root.appendingPathComponent("unread.json")
+    try await source.repository.export(to: unreadArchive)
+    let destination = root.appendingPathComponent("destination")
+    let restored = DeskModel(repository: DeskRepository(directory: destination))
+    await restored.open()
+    try await restored.restoreBackup(from: unreadArchive)
+    precondition(restored.state!.revision == 1 && restored.state!.notebooks.isEmpty && restored.state!.passes.isEmpty)
+    precondition(restored.selectedBookId == nil && restored.selectedNotebookId == nil && restored.section == "library")
+    let cold = DeskModel(repository: DeskRepository(directory: destination))
+    await cold.open()
+    precondition(cold.state!.revision == restored.state!.revision && cold.state!.passes.isEmpty && cold.selectedBookId == nil)
+
+    let book = cold.books[1]
+    try await cold.selectBook(book.id)
+    precondition(cold.state!.passes.count == 1 && cold.selectedBookId == book.id)
+    let startedAt = cold.state!.passes.values.first!.startedAt
+    try await cold.perform(["op": "start_pass", "book_id": book.id, "at": startedAt])
+    let latest = cold.state!.notebooks.keys.max()!
+    let currentRevision = cold.state!.revision
+    let mixedArchive = root.appendingPathComponent("mixed.json")
+    try await cold.repository.export(to: mixedArchive)
+    let mixed = DeskModel(repository: DeskRepository(directory: root.appendingPathComponent("mixed")))
+    await mixed.open()
+    try await mixed.restoreBackup(from: mixedArchive)
+    precondition(mixed.selectedBookId == book.id && mixed.selectedNotebookId == latest && mixed.state!.passes.count == 2)
+    let reopened = DeskModel(repository: DeskRepository(directory: destination))
+    await reopened.open()
+    precondition(reopened.selectedBookId == book.id && reopened.selectedNotebookId == latest)
+    precondition(reopened.state!.passes.count == 2 && reopened.state!.revision == currentRevision)
 }

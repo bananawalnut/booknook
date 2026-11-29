@@ -503,7 +503,7 @@ actor DeskRepository {
             do {
                 let (snapshot, gates) = try await repository.open(); state = snapshot; self.gates = gates
                 inkJournal = try await repository.inkJournal()
-                if let first = books.first(where: { $0.shelf == "currently-reading" }) ?? books.first { await select(first.id) }
+                resumeStoredNotebook()
                 try await recoverInk()
             } catch {
                 let message = bookNookErrorMessage(error)
@@ -515,6 +515,28 @@ actor DeskRepository {
         await task.value
         libraryOpeningTask = nil; openingLibrary = false
     }
+    func restoreBackup(from url: URL) async throws {
+        accept(try await repository.restore(from: url))
+        reloadEditorSessions()
+        resumeStoredNotebook()
+    }
+
+    private func resumeStoredNotebook() {
+        guard let state else { return }
+        let notebooks = Dictionary(grouping: state.notebooks.values, by: \.bookId)
+        let candidates = books.filter { notebooks[$0.id] != nil }
+        let book = candidates.first { $0.shelf == "currently-reading" } ?? candidates.first
+        // Match the core's open_notebook ordering, including its ordered-map tie break.
+        let latest = book.flatMap { notebooks[$0.id] }?.max { lhs, rhs in
+            (state.passes[lhs.passId]?.startedAt ?? 0, lhs.id) < (state.passes[rhs.passId]?.startedAt ?? 0, rhs.id)
+        }
+        readingPassIntentID = UUID()
+        selectedBookId = book?.id
+        selectedNotebookId = latest?.id
+        selection = nil
+        if book == nil, !state.books.isEmpty, section == "desk" { section = "library" }
+    }
+
     func accept(_ snapshot: DeskSnapshot) {
         guard snapshot.revision >= (state?.revision ?? 0) else { return }
         let previous = readerAttachmentIdentity

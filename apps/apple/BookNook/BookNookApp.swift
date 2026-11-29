@@ -122,9 +122,12 @@ struct RootView: View {
             Task {
                 do {
                     try await model.drainSaves(); let url = try result.get(); let access = url.startAccessingSecurityScopedResource(); defer { if access { url.stopAccessingSecurityScopedResource() } }
-                    if importKind == "restore" { model.accept(try await model.repository.restore(from: url)); model.reloadEditorSessions() }
-                    else { model.accept(try await model.repository.importCatalogFile(url, format: importKind)) }
-                    if let first = model.books.first { try await model.selectBook(first.id) }
+                    if importKind == "restore" {
+                        try await model.restoreBackup(from: url)
+                    } else {
+                        model.accept(try await model.repository.importCatalogFile(url, format: importKind))
+                        if let first = model.books.first { try await model.selectBook(first.id) }
+                    }
                 } catch { if !bookNookOperationWasCancelled(error) { model.error = bookNookErrorMessage(error) } }
             }
         }
