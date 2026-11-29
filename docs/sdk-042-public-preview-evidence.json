@@ -1,0 +1,376 @@
+{
+  "schema": "booknook.sdk-public-preview-evidence.v1",
+  "status": "PASS_PUBLIC_ARCHIVES",
+  "sdk_version": "0.4.2",
+  "release": {
+    "url": "https://github.com/bananawalnut/booknook/releases/tag/v0.4.2-sdk-preview.20261128",
+    "tag": "v0.4.2-sdk-preview.20261128",
+    "release_id": 462059616,
+    "published_at": "2026-11-29T04:05:48Z",
+    "distribution": "GitHub prerelease assets",
+    "make_latest": false,
+    "source_commit": "4220266a8d7ad01d0e4e73859c8cfc2e9603c20d",
+    "source_tree": "9b1fa8675e4c5711ae3d05d1e662f047ad9fb7c7"
+  },
+  "hosted": {
+    "sdk_workflow_run": 46221273430,
+    "sdk_workflow_url": "https://github.com/bananawalnut/booknook/actions/runs/46221273430",
+    "sdk_terminal_attempt": 1,
+    "conclusion": "success",
+    "producer_jobs": {
+      "apple": {
+        "artifact_id": 15294736060,
+        "artifact_name": "booknook-sdk-apple-4220266a8d7ad01d0e4e73859c8cfc2e9603c20d-1",
+        "attempt": 1,
+        "job_id": 141216294486,
+        "job_url": "https://github.com/bananawalnut/booknook/actions/runs/46221273430/job/141216294486",
+        "nested_packages": [
+          {
+            "bytes": 151431893,
+            "name": "booknook-swift-sdk-0.4.2.tar.gz",
+            "sha256": "3258ffce0d078e599cac1d1696bb2fd4923bf0c654234e78a9e4e7e9cf737178"
+          }
+        ],
+        "producer_toolchain": {
+          "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+          "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+          "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101) Target: arm64-apple-macosx26.0",
+          "xcode": "Xcode 26.6 Build version 17F113"
+        },
+        "provenance_sha256": "e97c6688447b576e1446e8981fe8194646d00be0718c0f878972373201296750",
+        "terminal_conclusion": "success",
+        "transport": {
+          "bytes": 151433205,
+          "sha256": "a2a4b6fa92c972c93317d7195e90cb040da52400b0c195b820f586b357e43e9a"
+        }
+      },
+      "portable": {
+        "artifact_id": 15294197528,
+        "artifact_name": "booknook-sdk-portable-4220266a8d7ad01d0e4e73859c8cfc2e9603c20d-1",
+        "attempt": 1,
+        "job_id": 141216294707,
+        "job_url": "https://github.com/bananawalnut/booknook/actions/runs/46221273430/job/141216294707",
+        "nested_packages": [
+          {
+            "bytes": 249785,
+            "name": "booknook-core-0.4.2.crate",
+            "sha256": "258ae57ac66fa63a367e16e0ed2d932fc9f3ca81995af18f81150e7c80553ea6"
+          },
+          {
+            "bytes": 77969,
+            "name": "booknook-connectors-0.4.2.crate",
+            "sha256": "1cc5e67894167db4c43c40e8f5935f5e61f589c97169f57302bb35d548ad6da9"
+          },
+          {
+            "bytes": 229740,
+            "name": "booknook-native-0.4.2.crate",
+            "sha256": "b75ef4c55f2a03addfd0af00912569af9d57fd5de395f2e9a46cfba328f3af43"
+          },
+          {
+            "bytes": 51014,
+            "name": "booknook-wasm-0.4.2.crate",
+            "sha256": "e7da2f37baa96c56a7eced6e5b2409cd9cfb64a5d19a63c167a9d335e0aa4d4c"
+          },
+          {
+            "bytes": 4772973,
+            "name": "booknook-sdk-0.4.2.tgz",
+            "sha256": "62bf6601d2c851a7de8e7527eb7b67fb788507272c1b2d05c5fe1c90e82aca53"
+          }
+        ],
+        "producer_toolchain": {
+          "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+          "clang": "Ubuntu clang version 18.1.3 (1ubuntu1) Target: x86_64-pc-linux-gnu Thread model: posix",
+          "node": "v22.23.4",
+          "npm": "10.9.9",
+          "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+          "wasm_bindgen": "wasm-bindgen 0.2.127"
+        },
+        "provenance_sha256": "a4fba7b9829e801fc87cbbcacfc100195d35af8f3af5c9a4e5883f565f6f8643",
+        "terminal_conclusion": "success",
+        "transport": {
+          "bytes": 5384044,
+          "sha256": "76c31a524e5e6c2b0e6abccec5c4db474baf97763b448017e60be2334292d59a"
+        }
+      }
+    },
+    "contract_workflow_run": 46220883750,
+    "contract_workflow_url": "https://github.com/bananawalnut/booknook/actions/runs/46220883750",
+    "contract_attempt": 1,
+    "contract_jobs": {
+      "portable": {
+        "job_id": 141215073740,
+        "conclusion": "success"
+      },
+      "apple": {
+        "job_id": 141215074012,
+        "conclusion": "success"
+      }
+    }
+  },
+  "dependency_qualification": {
+    "database_commit": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+    "hosted_conclusion": "success",
+    "hosted_gate": "Audit both lockfiles against fresh official RustSec advisories",
+    "locks": {
+      "relay-read-probe": {
+        "exit_code": 0,
+        "sha256": "ae48aebf5abaade98e31f413a2dd5f3be88204671f8d5a9ad560050cd2a44de2",
+        "warning_counts": {
+          "unmaintained": 2
+        }
+      },
+      "root": {
+        "exit_code": 0,
+        "sha256": "bd60916c844a224d5e11f3f2e35f08d22bef58ef6857f149a2a2558a0ca16247",
+        "warning_counts": {
+          "unmaintained": 3
+        }
+      }
+    },
+    "source_evidence": "https://github.com/bananawalnut/booknook/blob/4220266a8d7ad01d0e4e73859c8cfc2e9603c20d/docs/nostr-patch-qualification-evidence.json",
+    "nostr": "0.45.8",
+    "nostr-sdk": "0.45.7",
+    "license_inventory_sha256": "40cc61676c2c6f1239c7d2f80d61bc5c00298e345b296eb902c4904c51a1ead7"
+  },
+  "independent_consumers": {
+    "rust_extracted_workspace": {
+      "failed": 0,
+      "ignored": 6,
+      "passed": 384
+    },
+    "named_packaged_regressions": [
+      "direct_attachment_refused_commit_retains_asset_tree",
+      "provider_attachment_refused_commit_retains_asset_tree",
+      "referenced_mobi_attachment_refused_commit_retains_derivative",
+      "referenced_mobi_attachment_recovers_by_commit_token_after_unrelated_edit",
+      "attachment_reports_primary_and_recovery_errors_and_preserves_unknown_files",
+      "portable_export_snapshot_after_library_read",
+      "portable_export_snapshot_between_social_tables",
+      "process_death_at_restore_commit_boundary",
+      "partial_promotion_error_reconciles_only_owned_assets",
+      "refused_socially_occupied_restore_keeps_asset_tree_and_both_domains",
+      "deferred_commit_failure_undoes_new_assets_and_retains_existing_shared_files",
+      "issued_isbn_conformance_fixture_matches_runtime",
+      "legacy_clear_and_unknown_absence_survive_all_three_replica_merge_orders"
+    ],
+    "separate_localhost_relay_passes": 1,
+    "installed_npm": {
+      "installed_files": 72,
+      "isbn_history_combinations": 3,
+      "node": "actual installed npm tarball; CommonJS and ESM pinned smoke; canonical fixture read",
+      "provider_corrections_combinations": 3,
+      "typescript": "5.9.3 lock-verified"
+    },
+    "browser": {
+      "checks": 14,
+      "name": "Google Chrome 158.0.8127.88",
+      "wasm_sha256": "7fb3b7350a137727e8ac07f5227d301b5f3d575a1798bdd876c653a9d701203f"
+    },
+    "extracted_arm64_macos_swift": {
+      "checks": [
+        "import .epub: refused COMMIT preserves full export and file tree, retry and fresh clone roundtrip pass",
+        "provider-import .epub: refused COMMIT preserves full export and file tree, retry and fresh clone roundtrip pass",
+        "import .mobi: refused COMMIT preserves full export and file tree, retry and fresh clone roundtrip pass",
+        "social refusal leaves library, social and complete asset tree unchanged after reopen",
+        "deferred COMMIT failure restores both domains, original files and stale MOBI preimage",
+        "retry and independent reopen restore complete data, shared references, repaired MOBI and export"
+      ],
+      "isbn_history": "Packaged ISBN choices, historical reassertion, cold reopen and portable archive passed.",
+      "provider_acceptance": "Packaged Swift Goodreads reimport: authors, ISBNs, private edits, attachments, reopen and restore passed.",
+      "test_fixture_source": "4220266a8d7ad01d0e4e73859c8cfc2e9603c20d"
+    },
+    "apple_static_slices": {
+      "ios-arm64": {
+        "architecture": "arm64",
+        "platform_id": 2,
+        "object_count": 1105,
+        "archive": {
+          "bytes": 156709256,
+          "name": "libbooknook_native.a",
+          "sha256": "7401601bad8ec70ed46b75a9af4d765d14410c331a0c70a843a50f66b8f7a3b0"
+        }
+      },
+      "ios-arm64-simulator": {
+        "architecture": "arm64",
+        "platform_id": 7,
+        "object_count": 1105,
+        "archive": {
+          "bytes": 156672328,
+          "name": "libbooknook_native.a",
+          "sha256": "83eb4471f2ed93cbb0346dd06713db444207e8b73a2565009c8ff86a4e3bb087"
+        }
+      },
+      "macos-arm64": {
+        "architecture": "arm64",
+        "platform_id": 1,
+        "object_count": 1111,
+        "archive": {
+          "bytes": 157134864,
+          "name": "libbooknook_native.a",
+          "sha256": "16fcee18f4dad20eeba6741fca1c6532618c8b3c01a82399a9c08abd4038f1b1"
+        }
+      }
+    },
+    "initial_mac_static_scan": {
+      "archive_sha256": "3258ffce0d078e599cac1d1696bb2fd4923bf0c654234e78a9e4e7e9cf737178",
+      "comparison_receipt_sha256": "13b307b0d869b0d6943ffb1df7c0e31f3e2e4409c11d9251a00a92adb1b5d553",
+      "initial_static_attempt_sha256": "aa0f441cfae22dfc7aa8d77dfa96e18d556df0646382c9bb47bdcfa2f3880cbe",
+      "observation": "The initial scan flagged upstream Rust compiler build paths in 143 macOS compiler_builtins objects. Each flagged object matched the corresponding distributed Rust object byte for byte. The received archive was unchanged.",
+      "slices": {
+        "ios-arm64": {
+          "identical_upstream_members": 0,
+          "matches": {}
+        },
+        "ios-arm64-simulator": {
+          "identical_upstream_members": 0,
+          "matches": {}
+        },
+        "macos-arm64": {
+          "identical_upstream_members": 143,
+          "matches": {
+            "utf-8": 343
+          }
+        }
+      },
+      "upstream_rlib_sha256": "4b769e92a6e63923a40468672990e0af8763baf460aa94692561ab293411ed8f"
+    }
+  },
+  "public_https": {
+    "verified_at": "2026-11-29T04:06:25.265158+00:00",
+    "verification": "Downloaded each published asset anonymously over HTTPS and matched its byte count and SHA-256 to the reviewed release map.",
+    "asset_count": 16,
+    "bytes": 156924113,
+    "assets": {
+      "BUILD-PROVENANCE-apple.json": {
+        "asset_id": 807034140,
+        "bytes": 990,
+        "sha256": "e97c6688447b576e1446e8981fe8194646d00be0718c0f878972373201296750",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/BUILD-PROVENANCE-apple.json"
+      },
+      "BUILD-PROVENANCE-portable.json": {
+        "asset_id": 807034614,
+        "bytes": 1669,
+        "sha256": "a4fba7b9829e801fc87cbbcacfc100195d35af8f3af5c9a4e5883f565f6f8643",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/BUILD-PROVENANCE-portable.json"
+      },
+      "CONSUMER-VERIFICATION.json": {
+        "asset_id": 807035310,
+        "bytes": 19832,
+        "sha256": "5aa347255082338a4765381596900284cbfb21456466cbaaf4ee2f324dcdb8d2",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/CONSUMER-VERIFICATION.json"
+      },
+      "DEPENDENCY-LICENSES.csv": {
+        "asset_id": 807035461,
+        "bytes": 45827,
+        "sha256": "40cc61676c2c6f1239c7d2f80d61bc5c00298e345b296eb902c4904c51a1ead7",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/DEPENDENCY-LICENSES.csv"
+      },
+      "LICENSE-APACHE": {
+        "asset_id": 807035017,
+        "bytes": 11326,
+        "sha256": "fabba0cb7d00a4b3211fdc13699223ab2d22f88678ccd608494cf2b332b903e9",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/LICENSE-APACHE"
+      },
+      "LICENSE-BOUNDARIES.md": {
+        "asset_id": 807034908,
+        "bytes": 9170,
+        "sha256": "26ac55511914b390f0887c351347bc44da5bde7bde53713d7e109e1b79f5802d",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/LICENSE-BOUNDARIES.md"
+      },
+      "LICENSE-MIT": {
+        "asset_id": 807034318,
+        "bytes": 1079,
+        "sha256": "e4c16e07e31d3fdbba827f245f39f51ee0871898f1585653129bcbe3c63a7410",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/LICENSE-MIT"
+      },
+      "LICENSE-MPL-2.0": {
+        "asset_id": 807035169,
+        "bytes": 16727,
+        "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/LICENSE-MPL-2.0"
+      },
+      "RELEASE-MANIFEST.json": {
+        "asset_id": 807034765,
+        "bytes": 2765,
+        "sha256": "6e906b3b080e78a2982a586735deb8d81bf0f1b3422d20a8f618f6d38b6bdb2c",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/RELEASE-MANIFEST.json"
+      },
+      "SHA256SUMS": {
+        "asset_id": 807034468,
+        "bytes": 1354,
+        "sha256": "ab8c4327f41e787457dc9042a59606499c49fbc6c2538e57218a0f25d61d19a9",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/SHA256SUMS"
+      },
+      "booknook-connectors-0.4.2.crate": {
+        "asset_id": 807035799,
+        "bytes": 77969,
+        "sha256": "1cc5e67894167db4c43c40e8f5935f5e61f589c97169f57302bb35d548ad6da9",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/booknook-connectors-0.4.2.crate"
+      },
+      "booknook-core-0.4.2.crate": {
+        "asset_id": 807036093,
+        "bytes": 249785,
+        "sha256": "258ae57ac66fa63a367e16e0ed2d932fc9f3ca81995af18f81150e7c80553ea6",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/booknook-core-0.4.2.crate"
+      },
+      "booknook-native-0.4.2.crate": {
+        "asset_id": 807035968,
+        "bytes": 229740,
+        "sha256": "b75ef4c55f2a03addfd0af00912569af9d57fd5de395f2e9a46cfba328f3af43",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/booknook-native-0.4.2.crate"
+      },
+      "booknook-sdk-0.4.2.tgz": {
+        "asset_id": 807036342,
+        "bytes": 4772973,
+        "sha256": "62bf6601d2c851a7de8e7527eb7b67fb788507272c1b2d05c5fe1c90e82aca53",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/booknook-sdk-0.4.2.tgz"
+      },
+      "booknook-swift-sdk-0.4.2.tar.gz": {
+        "asset_id": 807036510,
+        "bytes": 151431893,
+        "sha256": "3258ffce0d078e599cac1d1696bb2fd4923bf0c654234e78a9e4e7e9cf737178",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/booknook-swift-sdk-0.4.2.tar.gz"
+      },
+      "booknook-wasm-0.4.2.crate": {
+        "asset_id": 807035637,
+        "bytes": 51014,
+        "sha256": "e7da2f37baa96c56a7eced6e5b2409cd9cfb64a5d19a63c167a9d335e0aa4d4c",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.4.2-sdk-preview.20261128/booknook-wasm-0.4.2.crate"
+      }
+    },
+    "draft_and_public_asset_ids_match": true,
+    "earlier_release_identities_preserved": 47,
+    "earlier_asset_identities_preserved": 481,
+    "receipt_sha256": "e3c311180ad58310e0643e508634e65c16fcc3bf18d9de58096b42bc93e52354"
+  },
+  "receipt_sha256": {
+    "apple_consumer": "25bf0cf4ddc3d8621c408fda4139944ac91c08930de50f4e8981fba7a7b182a0",
+    "apple_static": "ea5d1a09911e4bc655932da58c1c7b30c38d87d797e4e2358d8cbf1449f95e3f",
+    "apple_terminal": "514f91d28fbea2bff0b906bd27b5f2cf9e4ad5209d4df848095642750bbb59b5",
+    "apple_transport": "ec65a25d4c9c849bf481bf443c985d9a0d7848fa991191dc73ad9dcea6aef32f",
+    "archive_inspection": "ee8384c9fb1d8b4bf1d977c3b10d1646e097345fd10e323977f26a531fc2c69e",
+    "browser": "978e90e5c6f222aaa9aa5fe4e33e8c074453d3e6c53ac62b9f53fb33b36d7ed1",
+    "contracts_terminal": "d1f02ba66a0ac9b7f236b0ed560f5debe4a61da94141c40d5a47e564d3c534aa",
+    "fresh_audit": "1d49497aa939af9505655c1429dfb7dc5c06818a76100fbc1bc71b05a83ea824",
+    "hosted_audit_step": "4bbc93ba0c90ff50d20d6e28cec4a97bf1dcbb8ae720b3bea313ea55547aa8e0",
+    "loopback_relay": "94ab1a4d07f2c24024f4b95d2e9382e1eae3fba984230a704e0e4a0773113d24",
+    "npm": "5bb39424136906a39dbfde2245811bf058aece7ef8743c8bccac3dea8024749a",
+    "portable_consumer": "96891ac48a14670cc75be04eadf12eb87bcda8ba37709311e44d0ea63998a275",
+    "portable_terminal": "fe166e0ad8ac3dea04051206108c438dbf3e83bc1620aeca0fd74bf4ee253248",
+    "portable_transport": "b49a2be6440e824e6ed19ecbc11c02e93bd21ad2d1cbc7b5fad52a0d20b6ba69",
+    "rust": "18efccf7f15831d433c4e4248e7f85080c5f02da9fb6a70d6c46926c5f44871f",
+    "sdk_terminal": "a65f3e37601107512b25c2349ef4efd8be7ee51d5032a911da2077227e62bf7e",
+    "upstream_adjudication": "00663917ce93c616e226f8650f6a48680e95bdd24077dd67002b277e008bf14c",
+    "upstream_comparison": "13b307b0d869b0d6943ffb1df7c0e31f3e2e4409c11d9251a00a92adb1b5d553",
+    "stage_map": "9af328d7c679df060e3e1311bae0e7efc201ad9f23d6c6cb6e9a1cfc7a2b20cc",
+    "reviewed_draft": "3325f4210a3b62e58cbfddbc32e07432ea73232c539cadf72f89afb60c4d77d2",
+    "publication": "92f57ac275b395e48fcc84a99e1b56339c97b1eedf3da34a0f52e0fa4525313e",
+    "prior_inventory": "078c3fcab537d109cb822b75bb24977da613aa4df5ee59f9381ef64549c54875"
+  },
+  "scope": {
+    "distribution": "Direct GitHub prerelease downloads. SDK 0.4.1 remained an unpublished historical qualification. SDK 0.4.0 remains available at its original tag.",
+    "runtime": "The extracted Swift package ran on arm64 macOS. The iOS device and Simulator slices received static inspection.",
+    "external": "Operational Kindle, Audible and Castalia accounts, external peer exchange, physical iPad input, accessibility, endurance and minimum-OS execution remain open. The Damus probe observed no frames.",
+    "apps": "App build, installation and runtime checks have separate evidence."
+  }
+}
