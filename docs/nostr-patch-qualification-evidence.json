@@ -1,0 +1,205 @@
+{
+  "schema": "booknook.nostr-patch-qualification.v1",
+  "candidate_sdk": "0.4.2",
+  "candidate_app_build": "2026112802",
+  "base_commit": "0a2de70ae5b46f335419d26b222c1f8d4539b95b",
+  "initial_hosted_gate": {
+    "run": 46218986508,
+    "portable_job": 141209301455,
+    "conclusion": "failure",
+    "reason": "Both canonical locks included newly yanked nostr0.45.7 andnostr-sdk0.45.6",
+    "vulnerability_findings": 0,
+    "unsound_findings": 0,
+    "remaining_producers": "Owned SDK and native producers cancelled; all three workflow runs reached terminal state. No old0a artifact was published.",
+    "portable_log_sha256": "a1da5606bec3d2b8c8438719847f64a64e2975961af81c894cd563dc79f248e2"
+  },
+  "replacements": [
+    {
+      "crate": "nostr",
+      "checksum": "a13aa55e808f976a14a1777952438e40f1d12b42c0f080ba03733be9e6d0f795",
+      "created_at": "2026-11-28T15:50:26.478752Z",
+      "license": "MIT",
+      "num": "0.45.8",
+      "repository": "https://github.com/nostrdevkit/nostr.git",
+      "rust_version": "1.85.0",
+      "yanked": false,
+      "primary_version_metadata": "https://crates.io/api/v1/crates/nostr/0.45.8"
+    },
+    {
+      "crate": "nostr-sdk",
+      "checksum": "ffe41c8d0f3eb4f29cca139aa7901ac9ca0453bcb994d4f9613f0f774ce867c6",
+      "created_at": "2026-11-28T15:52:02.262301Z",
+      "license": "MIT",
+      "num": "0.45.7",
+      "repository": "https://github.com/nostrdevkit/nostr.git",
+      "rust_version": "1.85.0",
+      "yanked": false,
+      "primary_version_metadata": "https://crates.io/api/v1/crates/nostr-sdk/0.45.7"
+    }
+  ],
+  "upstream_source_commit": "603803770441fff34866aad1a06ba60d5a10f9ef",
+  "change_scope": {
+    "each_lock": "Only the two expected package versions and checksums change; dependency edges remain unchanged",
+    "upstream_manifests": "Dependency requirements/features and Rust1.85 floor unchanged",
+    "licenses": "Both MIT; license texts byte-identical",
+    "public_interfaces_portable_formats_ontology": "unchanged",
+    "audit_policy_and_vendor_patch": "Unchanged strict vulnerability/unsound/yanked enforcement and faster-hex/heapless backport"
+  },
+  "fresh_audit": {
+    "official_database": "https://github.com/RustSec/advisory-db",
+    "database_commit": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+    "summary_sha256": "1d49497aa939af9505655c1429dfb7dc5c06818a76100fbc1bc71b05a83ea824",
+    "locks": {
+      "root": {
+        "sha256": "bd60916c844a224d5e11f3f2e35f08d22bef58ef6857f149a2a2558a0ca16247",
+        "exit_code": 0,
+        "warning_counts": {
+          "unmaintained": 3
+        }
+      },
+      "relay-read-probe": {
+        "sha256": "ae48aebf5abaade98e31f413a2dd5f3be88204671f8d5a9ad560050cd2a44de2",
+        "exit_code": 0,
+        "warning_counts": {
+          "unmaintained": 2
+        }
+      }
+    },
+    "errors": [],
+    "findings": {
+      "vulnerabilities": 0,
+      "unsound": 0,
+      "yanked": 0
+    },
+    "informational_maintenance": "Existing unmaintained notices remain tracked; no added waiver or ignore."
+  },
+  "local_checks": {
+    "core_passed": 175,
+    "native_connectors_passed": 209,
+    "default_ignored_declarations": 6,
+    "explicit_independent_local_relay": "PASS: three native readers, private admission/removal, deduplication, outage/retry",
+    "clippy_format_and_locked_probe_compile": "PASS",
+    "swift": {
+      "commands": {
+        "build": {
+          "exit": 0,
+          "log_sha256": "612732460b563c887606bab2aca64162c78287549c8347b31c8b340c45a9535e"
+        },
+        "full": {
+          "exit": 0,
+          "log_sha256": "182acfacfcbdea775d6de4975772e65e501730fe17dc43615bef0a2d8aa52808"
+        },
+        "reader-ink-anchor": {
+          "exit": 0,
+          "log_sha256": "aab889f5e0dc980e50de6370829c303a28c8d9370cf65c92107c4602ca9d4fe0"
+        },
+        "mac-sidebar-layout": {
+          "exit": 0,
+          "log_sha256": "5ce6ce29a9ce57a9681c159cabc4fd2ef24983e3c8736ceaa4080ffb1ec4033c"
+        }
+      },
+      "native_static_library_sha256": "cfee6c5bae49dd833b2ed2580fe66c15425f23efe69c8beb71755d29220e568f",
+      "executable_sha256": "470760bfa862e936b9d63a28090da4dd37aa80476e321ae21e73ad83718b41cc",
+      "verification_receipt_sha256": "aa75f277aead7b562d37ef1b37f50bd7175ae6378aa7c4807542e639d146f5ca",
+      "minimum_free_bytes": [
+        4099731456,
+        3691491328
+      ]
+    },
+    "phase_receipts": {
+      "core": {
+        "log_sha256": "1180ef37f911c79d94b336aea6b39d2eb58b8d6fa6899884e1678c7248447df7",
+        "minimum_free_bytes": [
+          4107026432,
+          4084166656
+        ],
+        "private_receipt_sha256": "a6a31d6c29e626727a43e68941990b4b25cd926c26eff1c686c7edc1902373ce",
+        "process_exit": 0
+      },
+      "fmt": {
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "minimum_free_bytes": [
+          4111970304,
+          4418916352
+        ],
+        "private_receipt_sha256": "49b3e763e99310a8c09ace3608be7da8d9e39676be14f46b84c1481e290f37d0",
+        "process_exit": 0
+      },
+      "loopback-relay": {
+        "log_sha256": "f4e77720f6a20720523919c9d708635ebf5e8c6affce0845877d7f0bafd5a3ea",
+        "minimum_free_bytes": [
+          4304949248,
+          4595032064
+        ],
+        "private_receipt_sha256": "ac7cd0981a916b768e6f19eaa6ca906245b37c0b476b4c61d02aa282a2b10bed",
+        "process_exit": 0
+      },
+      "native-connectors": {
+        "log_sha256": "2f0d5ab9b11bb42f43d4b1312d3dd537ff785c249acf726ec75cb005bc5e16bd",
+        "minimum_free_bytes": [
+          4108353536,
+          4586737664
+        ],
+        "private_receipt_sha256": "8d3460d879f1e0360f9b8a4b538f20e91e39756f27a09e33676edf2129a7a9a2",
+        "process_exit": 0
+      },
+      "probe-check": {
+        "log_sha256": "6e0191beb28ffce60879b9c0dab183a50e0e31ccb34832599e29d28209e9fdae",
+        "minimum_free_bytes": [
+          4112080896,
+          4419563520
+        ],
+        "private_receipt_sha256": "0991f3284de07f0c72554ac8aaada10984593223abcb4dde056f200b58daf09a",
+        "process_exit": 0
+      },
+      "public-readonly": {
+        "log_sha256": "8608a6109dd7a52b10e3ad25079e702478c70f28d10208a1c59407838a785c33",
+        "minimum_free_bytes": [
+          4106080256,
+          3898490880
+        ],
+        "private_receipt_sha256": "e4bd48517c09a048902ddd0251fedbfd74887ea96bb6931d77baed77cf9e929e",
+        "process_exit": 1
+      },
+      "strict-clippy": {
+        "log_sha256": "c98eca9a605c3212f3fb0a7bf38eb03d9f38e3e67bac554c7505d07d08fb5461",
+        "minimum_free_bytes": [
+          4046413824,
+          4473851904
+        ],
+        "private_receipt_sha256": "903a53a06adb42d7aebbaf2f8684c63a17b1778cc62b4f97e11c0c12bfad9e8e",
+        "process_exit": 0
+      }
+    }
+  },
+  "public_readonly_probe": {
+    "relay": "wss://relay.damus.io",
+    "connected": false,
+    "duration_ms": 8038,
+    "outcome": "connection_unconfirmed",
+    "passed": false,
+    "sdk_error_count": 1,
+    "inbound_message_kinds": {},
+    "outbound_message_kinds": {},
+    "signer": "none"
+  },
+  "independent_review": {
+    "upstream_comparison_sha256": "a35b87c88b65aeb03c4998605544e91d28d5f32bcac3d26b6ed15015d2b003f9",
+    "registry_metadata_sha256": "6635b0686e0e781b58e726028fa0b608ab6be212b5205c9eb0741091a1c9a159"
+  },
+  "sha256_by_repository_path": {
+    "Cargo.lock": "bd60916c844a224d5e11f3f2e35f08d22bef58ef6857f149a2a2558a0ca16247",
+    "tests/relay-read-probe/Cargo.lock": "ae48aebf5abaade98e31f413a2dd5f3be88204671f8d5a9ad560050cd2a44de2",
+    "crates/core/Cargo.toml": "2e87c554c876280c46e57a94030505446b42eb42e3474189d4ac214c9676da4d",
+    "crates/connectors/Cargo.toml": "852c5f47b0fb99b90ae727403e81a6701a25d820b024fdcabc09c5699f77183b",
+    "crates/native/Cargo.toml": "a1d20ccd6068cc91795666955aec054e7e79c94ee6f954255ea6986a1c316e06",
+    "docs/dependency-licenses.csv": "40cc61676c2c6f1239c7d2f80d61bc5c00298e345b296eb902c4904c51a1ead7",
+    "scripts/audit-dependencies.py": "19b47c114dcbc2b10d514a18cd1678bb7eaa6fbfec618dee2f0bd31fa0dd9e61",
+    "vendor/faster-hex/Cargo.toml": "27a4fe33484c58ef6273e38e3189d97482b1960f1353ab281c0537d7401e0687"
+  },
+  "limits": [
+    "New exact-source hosted CI, replacement SDK/app archives and extracted consumers remain pending",
+    "The single Damus probe exchanged no protocol frames and does not establish current remote transport acceptance or its cause",
+    "Actual account/issuer consent, remote peer publication, physical iPad/Pencil/keyboard, minimumOS and accessibility/endurance remain open"
+  ]
+}

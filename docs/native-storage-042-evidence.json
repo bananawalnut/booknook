@@ -113,5 +113,6 @@
     "Ordinary-return and reopen recovery, not full isolation for readers already holding filesystem paths; an in-flight MOBI derivative can be briefly visible",
     "Sudden power loss, minimum supported OS, iPad runtime/hardware, live account and remote peer acceptance remain unqualified"
   ],
-  "publication": "SDK0.4.1 stage preserved and superseded without publication; SDK0.4.2 not yet packaged or published"
+  "publication": "SDK0.4.1 stage preserved and superseded without publication; SDK0.4.2 not yet packaged or published",
+  "qualified_source_commit": "0a2de70ae5b46f335419d26b222c1f8d4539b95b"
 }

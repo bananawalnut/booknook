@@ -6,6 +6,8 @@ SDK 0.4.2 candidate source passes the complete native library/integration suite:
 
 The isolated startup comparison uses the same qualified SDK 0.4.1 library for both sides. The original title-only comparison fails deterministically; the immutable-ID tie-breaker passes same-title imports, passive reopen and currently-reading priority. The full current-source Swift workflow, reader ink-anchor and Mac sidebar-layout entries all pass against the repaired development library. No Release/archive or stock-app interaction is inferred. [Swift source evidence](swift-042-source-evidence.json) [Startup evidence](startup-book-order-evidence.json)
 
+A fresh hosted audit then rejected two newly yanked Nostr packages. The compatible patch update changes only those two version/checksum records in both locks. Fresh strict audits, 384 regular Rust tests, the explicit independent local relay and full source-linked Swift workflows pass. The optional Damus probe could not confirm a connection; current remote exchange remains unqualified. New exact-source hosted checks and replacement archives are pending. [Dependency qualification](nostr-patch-qualification-evidence.json)
+
 ## Goodreads browser source check — November 20, 2026
 
 The complete native app passes macOS 14 and iPadOS 17 target typechecks with warnings treated as errors. The standalone `test-goodreads-browser.sh` runs real WebKit against a synthetic page: observed history and back/forward controls, insecure navigation refusal with a redacted notice, isolated cookies and persistence across process restart. Its disposable website store is removed after the run. The Apple workflow includes this check.

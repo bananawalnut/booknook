@@ -46,5 +46,7 @@
     "Source-linked development execution, not a Release app or extracted SDK package",
     "No normal installed app or personal data interaction",
     "No iPad, Simulator, physical input, minimum-OS or live-account qualification"
-  ]
+  ],
+  "qualified_source_commit": "0a2de70ae5b46f335419d26b222c1f8d4539b95b",
+  "development_library_retention": "The original development input was subsequently relinked in Cargo\u2019s mutable target during the Nostr patch update. Its original static-library bytes are not retained. The original linked verification executable and receipts remain intact; no distributed archive was changed. New qualification uses a copied library outside the compiler target."
 }
