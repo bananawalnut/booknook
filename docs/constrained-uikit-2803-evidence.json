@@ -111,7 +111,153 @@
         "reported_failures": 2,
         "reported_unexpected_failures": 1
       }
-    ]
+    ],
+    "interpretation_at_that_checkpoint": "Both methods stopped at the native visibility measurement. The traversal cause is unknown. Reader absence, coordinate taps, menu selection, pane resizing and independent scrolling cannot be established by this follow-up."
   },
-  "interpretation": "Both methods stopped at the native visibility measurement. The traversal cause is unknown. Reader absence, coordinate taps, menu selection, pane resizing and independent scrolling cannot be established by this follow-up."
+  "visibility_followups": [
+    {
+      "run": 46229969459,
+      "job": 141243359396,
+      "attempt": 1,
+      "harness_commit": "b1f773e84c1472bdad552e26e8aeb0c991dbd0b2",
+      "result": "failure",
+      "artifact_id": 15296589763,
+      "artifact_bytes": 230266,
+      "artifact_sha256": "c2cce59c64110b559ed03b48c0c92c19688525211bf2f347fbde7ac05aea4973",
+      "terminal_sha256": "4852173f8b905faa8ce1f57934baf0194792fbb41e0124bafd272ef1f3f5a540",
+      "job_log_sha256": "ace6c8623ce062ea68874b7703c6458dd798c484e3f8e62898451035533c2283",
+      "cleanup_sha256": "e552fed51d089e5b096b78ae7f0481bafd5fbe78620b6f5b4e0cdcfc7f901229",
+      "temporary_branch_removed": true,
+      "methods_executed": 0,
+      "failure_stage": "Swift compilation of the test host",
+      "diagnostic": "The compiler could not type-check the expression that assembled the visibility diagnostic string."
+    },
+    {
+      "run": 46231530321,
+      "job": 141248193145,
+      "attempt": 1,
+      "harness_commit": "eb548303d6a7387df06daafc531e44503e4b5115",
+      "result": "failure",
+      "artifact_id": 15298696559,
+      "artifact_bytes": 81986242,
+      "artifact_sha256": "b3e763cc3361d13243c27822a5cba9b9540db931934cf7461315ba022612d7e6",
+      "terminal_sha256": "269cb3fcb2c31ff6569da398f0ecf400e303ebf72b7de3af0481d3502b91ed8b",
+      "job_log_sha256": "eb63a829bdfa9b70289b60d9b9a45a179f6b2c420dadf3b15679d41c236de623",
+      "cleanup_sha256": "298f5dd0ebc0fca328a1ef30fce1fdd9d6b59eb32802aa6f65bdec3a994fd7b4",
+      "temporary_branch_removed": true,
+      "root_observation": {
+        "owning_window_property": "nil on the visible UIWindow itself at both text sizes",
+        "prior_counter": "The old traversal applied the descendant window-ownership check to its root and returned before visiting children.",
+        "corrected_counter": "With the owned root admitted and the descendant check retained, the traversal counted one visible native WKWebView at each size."
+      },
+      "methods": [
+        {
+          "method": "testLarge",
+          "system_content_size": "large",
+          "executed": 1,
+          "result": "passed",
+          "reported_failures": 0,
+          "reported_unexpected_failures": 0,
+          "checks": [
+            "All four sidebar targets reached",
+            "Center-coordinate taps opened Desk options and swapped the panes in both directions",
+            "Equal pane widths menu selection",
+            "Divider drag changed editor width",
+            "Reader and Margin each scrolled while the other pane held its offset"
+          ]
+        },
+        {
+          "method": "testAX5",
+          "system_content_size": "accessibility-extra-extra-extra-large",
+          "executed": 1,
+          "result": "failed",
+          "reported_failures": 14,
+          "reported_unexpected_failures": 0,
+          "editor_geometry_assertions_failed": 13,
+          "sidebar_set_assertions_failed": 1,
+          "sidebar_targets_reached": 2,
+          "sidebar_targets_expected": 4,
+          "sidebar_observed": [
+            "Library section",
+            "Add book"
+          ],
+          "sidebar_unobserved": [
+            "Goodreads",
+            "fixture book"
+          ],
+          "visual_review": {
+            "before_margin_scroll_png_sha256": "ca4dd2d261c5c0677489ff1a47f9ef1f169b66f9d6ea9a81774c3054cd3df774",
+            "after_margin_scroll_png_sha256": "11a41eccd14924299ac5f82fd736d6214f5daa27e47d45b04dffb9db45b5ae2b",
+            "observation": "The selected note editor began below the clipped viewport. Margin content moved after a swipe and note text became visible."
+          }
+        }
+      ],
+      "interpretation_at_that_checkpoint": "The corrected 820×400 host qualified the tested actions at standard text size. At maximum accessibility text size, the selected editor frame and bounded sidebar search left pane geometry and access to all four targets unresolved. The screenshots show a scrollable Margin. These observations alone do not establish a collapsed pane or inaccessible controls."
+    }
+  ],
+  "focused_ax5": {
+    "harness_commit": "790f2d0d307ec0b8ba90594b0a68e11020919f2a",
+    "run": 46233443907,
+    "attempt": 1,
+    "job": 141254137799,
+    "result": "success",
+    "artifact_id": 15298514472,
+    "artifact_bytes": 3021066,
+    "artifact_sha256": "2982cd56d70d7af99f54c79dea7a5db028724968f022d9d9d7930af8aeb6799c",
+    "terminal_sha256": "436d390d315b8e29bc46f91cb3f72402c7e93649d89ef08cb69ce938a19b6a87",
+    "job_log_sha256": "7fddb0aff6f26e394e2fab83f520bc8d27c99094f97a0574dddfc20a3ff2221e",
+    "cleanup_sha256": "cdb502bb866bf0f9e05dc5c45e8eec07125915514e7e12399b9e6d41bdf3b2d6",
+    "temporary_branch_removed": true,
+    "owned_simulator_removed": true,
+    "system_content_size": "accessibility-extra-extra-extra-large",
+    "methods": [
+      {
+        "method": "testAX5Workspace",
+        "executed": 1,
+        "result": "passed",
+        "failures": 0,
+        "unexpected_failures": 0,
+        "skipped": 0,
+        "duration_seconds": 97.012,
+        "xcresult_summary_sha256": "7fcc0e4afde43b7f143dd69e341788b116a7648deda5f2d96e05cc04a5ab28e0",
+        "text_size_readback_sha256": "135b29ea46721b113e482c958f91d608193ed2e911676465b90b39a8fc807757"
+      },
+      {
+        "method": "testAX5Navigation",
+        "executed": 1,
+        "result": "passed",
+        "failures": 0,
+        "unexpected_failures": 0,
+        "skipped": 0,
+        "duration_seconds": 93.878,
+        "xcresult_summary_sha256": "370a53a534c1efc70eafc91af2a0d14edf584290c88c64c1d48dbee6a1e33bfd",
+        "text_size_readback_sha256": "135b29ea46721b113e482c958f91d608193ed2e911676465b90b39a8fc807757"
+      }
+    ],
+    "workspace": {
+      "editor_visible_size_points": [
+        92,
+        241.5
+      ],
+      "margin_scroll_offset_points": 701,
+      "editor_observation": "A center tap inside the exposed note body made the selected editor first responder. Typing inserted exactly one Q and preserved the rest of the note.",
+      "pane_actions": [
+        "Opened Desk options and selected Equal pane widths",
+        "Swapped both ways and resized using the divider",
+        "Moved reader and Margin independently, checking both offsets"
+      ]
+    },
+    "sidebar_coordinate_tap_outcomes": [
+      "Library opened search",
+      "Goodreads opened its sheet and Done returned to Library",
+      "Add book opened its form and Cancel returned to Library",
+      "Selecting the fixture book reopened its desk with the seeded note"
+    ],
+    "screenshot_sha256": {
+      "AX5 selected book restored": "bd83b26c260e82eb9c101386269e144eb6d5e26a6f881643c9445a7e63835784",
+      "AX5 constrained desk": "496c60774fcfb6db6b54d6fb5a81f0d27074c830292755129baebd2806a20c86",
+      "AX5 exposed note body before typing": "20266f18bd17ff665bd3c8c0983f7e84ff749418e86bd60bb4bbc0d94e463bfd"
+    }
+  },
+  "interpretation": "Standard text and maximum accessibility text passed the tested interactions in the isolated 820×400 source host on iPadOS Simulator 18.6. Physical Stage Manager, VoiceOver, hardware keyboard and Pencil interaction require separate testing."
 }
