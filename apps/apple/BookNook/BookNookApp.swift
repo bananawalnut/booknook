@@ -111,7 +111,12 @@ struct RootView: View {
                 HStack {
                     Button("Cancel", role: .cancel) { reviewingBackup = false }.keyboardShortcut(.cancelAction)
                     Spacer()
-                    Button("Choose backup location") { reviewingBackup = false; Task { await prepareExport() } }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
+                    Button {
+                        reviewingBackup = false
+                        Task { await prepareExport() }
+                    } label: {
+                        Text("Choose backup location").foregroundStyle(nookPaper)
+                    }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
                 }
             }.padding(28).frame(minWidth: 380, idealWidth: 580)
         }
@@ -328,7 +333,11 @@ struct RootView: View {
             if let error = model.libraryOpenError, !model.openingLibrary {
                 Text("Your library could not open").font(.system(.title2, design: .serif))
                 Text(error).font(.callout).textSelection(.enabled)
-                Button("Try opening again") { Task { await model.open() } }.buttonStyle(.borderedProminent)
+                Button {
+                    Task { await model.open() }
+                } label: {
+                    Text("Try opening again").foregroundStyle(nookPaper)
+                }.buttonStyle(.borderedProminent)
             } else {
                 ProgressView("Opening your library…")
                 Text("Loading your saved books and writing.").font(.callout).foregroundStyle(.secondary)
@@ -344,7 +353,11 @@ struct RootView: View {
             }
             Text("Make room for\nyour next thought.").font(.system(size: 42, weight: .regular, design: .serif))
             Text("Bring a book. Keep a notebook. Follow an idea from its first impression to everything it becomes.").font(.title3).foregroundStyle(.secondary).frame(maxWidth: 470, alignment: .leading)
-            Button("Start your reading desk") { addBook = true }.buttonStyle(.borderedProminent).controlSize(.large)
+            Button {
+                addBook = true
+            } label: {
+                Text("Start your reading desk").foregroundStyle(nookPaper)
+            }.buttonStyle(.borderedProminent).controlSize(.large)
             Text("EPUB · PDF · DRM-free MOBI · Goodreads CSV · Kindle catalog").font(.caption).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity, maxHeight: .infinity).padding(40)
     }
@@ -377,7 +390,11 @@ struct AddBookView: View {
             HStack {
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Spacer()
-                Button(createdBookID == nil ? "Add book" : "Open saved book") { Task { await save() } }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction).disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                Button {
+                    Task { await save() }
+                } label: {
+                    Text(createdBookID == nil ? "Add book" : "Open saved book").foregroundStyle(nookPaper)
+                }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction).disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
         }.padding(32).frame(minWidth: 360, idealWidth: 480)
         .disabled(saving).interactiveDismissDisabled(saving)

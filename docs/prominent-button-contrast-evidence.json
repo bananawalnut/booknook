@@ -1,0 +1,45 @@
+{
+  "observation": {
+    "build": "2026112802",
+    "source_commit": "4220266a8d7ad01d0e4e73859c8cfc2e9603c20d",
+    "hosted_run": 46223459641,
+    "platform": "iPadOS Simulator",
+    "screen": "Stock app, empty library",
+    "control": "Start your reading desk",
+    "enabled": true,
+    "screenshot_sha256": "9560d77a33f910106170e8286deb45d35abf8a84a6b721af38ca11a3513bd96d",
+    "screenshot_size_pixels": [
+      2048,
+      2732
+    ],
+    "sample_rect_inclusive_xyxy": [
+      874,
+      1574,
+      1308,
+      1620
+    ],
+    "color_space": "sRGB",
+    "solid_text": {
+      "rgb": "#293F38",
+      "pixels": 1559
+    },
+    "solid_fill": {
+      "rgb": "#386354",
+      "pixels": 16974
+    },
+    "relative_luminance_contrast_ratio": 1.6543,
+    "hosted_job": 141223114944
+  },
+  "candidate": {
+    "build": "2026112803",
+    "label_rgb": "#F7F2E5",
+    "calculated_contrast_on_observed_fill": 6.0979,
+    "labels": [
+      "Start your reading desk",
+      "Try opening again",
+      "Choose backup location",
+      "Add book / Open saved book"
+    ],
+    "render_verification": "Pending a stock build 2026112803 capture."
+  }
+}
