@@ -1,0 +1,117 @@
+{
+  "schema": "booknook.constrained-uikit-evidence.v1",
+  "product": "Book Nook 0.2.1 build 2026112803",
+  "scope": "Source-based constrained UIKit host using the production RootView and released SDK slice",
+  "inputs": {
+    "source": "a07c79e8d88a7e2bd8193056de44c0d965245b07",
+    "app": {
+      "id": 15295996265,
+      "bytes": 39696509,
+      "sha256": "d3ccf4f0176e2954b7dabf06d06831a3700326d252658b9d9eb0834b6903ea4b",
+      "tar_bytes": 12050144,
+      "tar_sha256": "ef4720a34081eae9e9bf6806f17579b2a9dcc81cc26ed6e61afc5dadacd5a53a",
+      "run": 46224294623,
+      "job": 141225753767,
+      "workflow": ".github/workflows/apple-release.yml",
+      "name": "booknook-apple-release-a07c79e8d88a7e2bd8193056de44c0d965245b07",
+      "tar_name": "booknook-ipad-sim-arm64-development-0.2.1.tar.gz",
+      "executable_sha256": "e754acda184925110e8a5613930c252b82e77f5d52b54894833d81ad8d0a6464",
+      "source": "a07c79e8d88a7e2bd8193056de44c0d965245b07"
+    },
+    "sdk": {
+      "id": 15294736060,
+      "bytes": 151433205,
+      "sha256": "a2a4b6fa92c972c93317d7195e90cb040da52400b0c195b820f586b357e43e9a",
+      "tar_bytes": 151431893,
+      "tar_sha256": "3258ffce0d078e599cac1d1696bb2fd4923bf0c654234e78a9e4e7e9cf737178",
+      "run": 46221273430,
+      "job": 141216294486,
+      "workflow": ".github/workflows/sdk-release.yml",
+      "name": "booknook-sdk-apple-4220266a8d7ad01d0e4e73859c8cfc2e9603c20d-1",
+      "tar_name": "booknook-swift-sdk-0.4.2.tar.gz",
+      "slice_name": "booknook-swift-sdk-0.4.2/BookNookNative.xcframework/ios-arm64-simulator/libbooknook_native.a",
+      "slice_sha256": "83eb4471f2ed93cbb0346dd06713db444207e8b73a2565009c8ff86a4e3bb087",
+      "slice_bytes": 156672328,
+      "source": "4220266a8d7ad01d0e4e73859c8cfc2e9603c20d"
+    }
+  },
+  "platform": {
+    "runtime": "iPadOS Simulator 18.6",
+    "runtime_build": "22G86",
+    "xcode": "26.3",
+    "root_points": [
+      820,
+      400
+    ]
+  },
+  "publication_checkpoint": {
+    "run": 46226337699,
+    "job": 141232142000,
+    "terminal_sha256": "67ac9848aa9dd414eb9dbdb696df84facfdc40ea08e5f572d2d36ff20f828663",
+    "stock_welcome_and_add": "passed",
+    "enabled_contrast_ratio": 6.1,
+    "standard_constrained": "failed",
+    "failed_assertions": [
+      "AX WebView count was two, expected one",
+      "Desk options isHittable was false",
+      "Side swap isHittable was false"
+    ],
+    "observed_after_nonfatal_assertions": [
+      "Equal pane widths menu selection",
+      "Side swap, divider width change and swap back",
+      "Independent scroll offsets in reader and Margin"
+    ],
+    "largest_text": "unexecuted",
+    "acceptance_limit": "The three failed accessibility assertions remain failures. Subsequent XCTest fallback taps and action outcomes do not establish ordinary coordinate-touch reachability or a single native WKWebView."
+  },
+  "followup": {
+    "run": 46227880719,
+    "job": 141236912875,
+    "harness_commit": "56b72a2e832c77075bd00313f6328b4dd1328393",
+    "result": "failure",
+    "artifact_id": 15297471425,
+    "artifact_bytes": 151724277,
+    "artifact_sha256": "a5d42a0a34559ad5e974c78bfc567c4c39743d52784ff132faa5e0d69f212e5a",
+    "terminal_sha256": "faf7d7b54cb4756d500b8a2a961db52d28285c4bf380e6eafcb9cad850f3f721",
+    "job_log_sha256": "0b03cbd95c5505d439c958f2f122c1fe4a1c06298f6941d65d3d2052645c8c1b",
+    "cleanup_sha256": "aa225a0e7c511dc021291a9697cfd961ac101eeaaf6f21ea338048c47d2adb71",
+    "temporary_branch_removed": true,
+    "owned_simulator_removed": true,
+    "stock_welcome_and_add": "not repeated",
+    "methods": [
+      {
+        "method": "testLarge",
+        "system_content_size": "large",
+        "executed": 1,
+        "result": "failed",
+        "visible_native_reader_count_reported": 0,
+        "ax_webview_count": 3,
+        "identical_ax_frames_xywh_points": [
+          698.5,
+          602,
+          223.5,
+          205.5
+        ],
+        "reported_failures": 2,
+        "reported_unexpected_failures": 1
+      },
+      {
+        "method": "testAX5",
+        "system_content_size": "accessibility-extra-extra-extra-large",
+        "executed": 1,
+        "result": "failed",
+        "visible_native_reader_count_reported": 0,
+        "ax_webview_count": 3,
+        "identical_ax_frames_xywh_points": [
+          698.5,
+          694.5,
+          223.5,
+          105.5
+        ],
+        "reported_failures": 2,
+        "reported_unexpected_failures": 1
+      }
+    ]
+  },
+  "interpretation": "Both methods stopped at the native visibility measurement. The traversal cause is unknown. Reader absence, coordinate taps, menu selection, pane resizing and independent scrolling cannot be established by this follow-up."
+}

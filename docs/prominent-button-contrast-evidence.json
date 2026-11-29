@@ -40,6 +40,39 @@
       "Choose backup location",
       "Add book / Open saved book"
     ],
-    "render_verification": "Pending a stock build 2026112803 capture."
+    "render_verification": "ACTUAL_STOCK_6.10_ONLY"
+  },
+  "stock_2803_at_publication": {
+    "run": 46226337699,
+    "job": 141232142000,
+    "hosted_run_conclusion": "failure",
+    "stock_method": "ShortDeskTests/testStockWelcomeAndAdd()",
+    "stock_method_result": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "runtime": "iPadOS18.6/22G86",
+    "controls": {
+      "welcome_enabled": true,
+      "empty_add_disabled": true,
+      "titled_add_enabled": true,
+      "typed_title_and_opened_desk": true
+    },
+    "label_rgb": "#F7F2E5",
+    "fill_rgb": "#386354",
+    "captured_contrast_ratio": 6.097919332667603,
+    "root_stock_visual_receipt_sha256": "98108fff2d38759f08a9e96fb059d78c869751f53c6ec7797c9460e17826a54d",
+    "standard_constrained_host": {
+      "dimensions_points": [
+        820,
+        400
+      ],
+      "result": "NONPASS",
+      "failed_assertions": 3
+    },
+    "maximum_text_AX5": "NOT_RUN_AT_PUBLICATION",
+    "scope": "Rendered welcome and titled Add on iPadOS Simulator 18.6. Retry and backup-location rendering were outside the captured stock method.",
+    "release_evidence": "app-2026112803-public-preview-evidence.json"
   }
 }

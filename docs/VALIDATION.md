@@ -1,6 +1,14 @@
 # Validation record
 
-## Native storage source qualification — 2026-11-28
+## Current release validation
+
+SDK 0.4.2 passed its exact-source workflow and receiving checks. Four extracted Rust crates passed 384 tests with six optional tests skipped. The opt-in localhost relay passed separately. Installed npm, Chrome WASM and the extracted macOS Swift consumer passed, and all 16 public assets matched. [SDK 0.4.2 evidence](sdk-042-public-preview-evidence.json)
+
+Native source `a07c79e` passed both automatic Contracts jobs. All three received archives were independently inspected and all eight public assets matched. On iPadOS Simulator 18.6 the stock welcome/Add method passed once with zero failures or skips, at 6.10:1 enabled contrast. The separate constrained host failed three assertions and the largest text case had not run at publication. The overall UI run ended in failure. The verified normal installations remain Mac 2801 and physical iPad 1802. [App 2803 evidence](app-2026112803-public-preview-evidence.json) · [Native source CI](https://github.com/bananawalnut/booknook/actions/runs/46224229657) · [Contrast evidence](prominent-button-contrast-evidence.json)
+
+The follow-up ran both system text sizes in separate XCTest methods. At each size the constrained host reported zero visible native readers and XCTest returned three WebView elements sharing one frame. Both methods stopped at that measurement. The record cannot establish reader absence or qualify coordinate taps, menu actions, resizing or independent scrolling for this run. [Constrained UIKit evidence](constrained-uikit-2803-evidence.json)
+
+## Earlier native storage source qualification — 2026-11-28
 
 SDK 0.4.2 candidate source passes the complete native library/integration suite: 168 passed, zero failures, five helper/opt-in declarations ignored. Strict all-target Clippy, formatting and the 375-package source license inventory pass. Frozen 571353a reproduces three actual COMMIT-refusal attachment failures and two deterministic mixed-revision exports. The repaired source also passes attachment process termination on both sides of commit, unrelated-edit reopen recovery and double-error obstruction preservation. The first full candidate run caught a changed legacy MOBI diagnostic; the production message was corrected, its assertion retained, and the final complete suite passed. These are source-linked macOS tests, not fresh Release/archive or public-delivery qualification. [Native evidence](native-storage-042-evidence.json)
 

@@ -18,7 +18,7 @@ The descriptions record local Mac build 2801 preserving an unread catalog throug
 
 Each update produced an unsigned operational `EventReceipt` with outbox status `pending`. External delivery remains unverified. Policy v51 granted the five temporary patch permissions. Policy v52 revoked all five and preserved the 328 earlier rules. Both receivers matched v52. The verifier retained its key and expiry. [Revocation evidence](devgraph-20261128-applied-evidence.json)
 
-The subsequent SDK 0.4.2/app 2802 source audit and repaired attachment/export tests are recorded in [delivery](DELIVERY.md) and [source evidence](native-storage-042-evidence.json). They are later than the five exact descriptions approved above. No further grants or Work mutations were made for that source checkpoint.
+The repository subsequently recorded publication of SDK 0.4.2 and native build 2803, their verified downloads and the scoped stock Simulator result. These deliveries postdate the five approved descriptions. The graph checkpoint remains Project v49 and Issues v23, v19, v17 and v9, with the unsigned operational receipts still pending. The repository documentation update added no grants or Work mutations. [SDK 0.4.2 evidence](sdk-042-public-preview-evidence.json) · [App 2803 evidence](app-2026112803-public-preview-evidence.json)
 
 ## Tracking checkpoint — 2026-11-25
 

@@ -1,13 +1,12 @@
 {
-  "schema": "booknook.current-app-screenshots.v2",
+  "schema": "booknook.current-app-screenshots.v3",
   "timezone": "America/Vancouver",
   "app_version": "0.2.1",
   "normal_app_targets": true,
   "alternate_ui_host": false,
-  "sample_data": "Both apps show The Quiet Library EPUB, a Margin note and a character card from a synthetic desk.",
+  "sample_data": "Mac: The Quiet Library EPUB, a Margin note and character card in a synthetic desk. iPad: the unmodified stock welcome screen with an empty local library.",
   "private_user_data_published": false,
   "physical_ipad_capture": false,
-  "raw_ipad_framebuffer_sha256": "6c782d3b8a0667fa38687124468c238638eff8f261444e8ed322f335cba551e8",
   "captures": [
     {
       "platform": "macOS",
@@ -31,6 +30,35 @@
     },
     {
       "platform": "iPad",
+      "image": "ipad-welcome-2803.png",
+      "format": "PNG",
+      "sha256": "2bc04acc55a493ddb36ea38038f492605ef18fc2dc74dcc895e16d7705ddd248",
+      "width": 2048,
+      "height": 2732,
+      "bundle_id": "org.booknook.ipad",
+      "configuration": "Release",
+      "executable_sha256": "e754acda184925110e8a5613930c252b82e77f5d52b54894833d81ad8d0a6464",
+      "environment": "iPad Air 13-inch (M2), iPadOS 18.6 Simulator, portrait",
+      "app_source_revision": "a07c79e8d88a7e2bd8193056de44c0d965245b07",
+      "app_build": "2026112803",
+      "capture_receipt_sha256": "98108fff2d38759f08a9e96fb059d78c869751f53c6ec7797c9460e17826a54d",
+      "capture_workflow_run": 46226337699,
+      "capture_workflow_job": 141232142000,
+      "capture_method": "Actual stock XCUIApplication screenshot during testStockWelcomeAndAdd; the method passed 1/0/0. The separate constrained host failed in the same run.",
+      "image_processing": "Original exported XCTest screenshot PNG bytes, unmodified.",
+      "captured_on": "2026-11-28",
+      "captured_on_utc": "2026-11-29T04:57:47.360000+00:00",
+      "root_visual_review": true,
+      "acceptance_scope": "Current stock welcome/Add controls only. No constrained host, largest-text or physical iPad pass is implied."
+    }
+  ],
+  "source_equivalence": "Mac: exact independently verified local build 2801. iPad: exact published build 2803 Release archive. Each current image records its source, executable and capture hash; the earlier build2502 reader image is retained as historical.",
+  "scope": "Actual Release apps: synthetic Mac workspace and stock iPad Simulator welcome. Normal installations, physical input, accessibility and constrained-host layout have separate evidence.",
+  "latest_public_build": "2026112803",
+  "latest_public_source_revision": "a07c79e8d88a7e2bd8193056de44c0d965245b07",
+  "historical_captures": [
+    {
+      "platform": "iPad",
       "image": "ipad-current.png",
       "format": "PNG",
       "sha256": "6c782d3b8a0667fa38687124468c238638eff8f261444e8ed322f335cba551e8",
@@ -48,8 +76,5 @@
       "root_visual_review": true
     }
   ],
-  "source_equivalence": "Mac: exact independently verified local build 2801; iPad: exact published build 2502 Release archive. Each capture records its own source, executable and image hashes.",
-  "scope": "Actual Release apps using isolated synthetic workspaces. Physical install and hardware qualification have separate evidence.",
-  "latest_public_build": "2026112502",
-  "latest_public_source_revision": "2a413609323d774b9106c8fe4786b914c999c05f"
+  "original_ipad_screenshot_sha256": "2bc04acc55a493ddb36ea38038f492605ef18fc2dc74dcc895e16d7705ddd248"
 }

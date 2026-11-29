@@ -1,0 +1,279 @@
+{
+  "schema": "booknook.hosted-native-preview-evidence.v1",
+  "result": "PASS_PUBLIC_ARCHIVES",
+  "app": {
+    "version": "0.2.1",
+    "build": "2026112803",
+    "source_commit": "a07c79e8d88a7e2bd8193056de44c0d965245b07",
+    "source_tree": "940833b115e438329c819ebf9b2860998131eb15",
+    "tag": "v0.2.1-app-preview.20261128.03",
+    "release_id": 462087598,
+    "release_url": "https://github.com/bananawalnut/booknook/releases/tag/v0.2.1-app-preview.20261128.03",
+    "published_at": "2026-11-29T05:10:40Z"
+  },
+  "archives": {
+    "mac": {
+      "name": "booknook-mac-arm64-development-0.2.1.tar.gz",
+      "bytes": 15623619,
+      "sha256": "8f5287cba5db45b3cd3a5cf61c49f004bea86411d0fb062b0902006ceed07fe8",
+      "bundle_identifier": "org.booknook.desktop",
+      "executable": "Contents/MacOS/BookNookMac",
+      "executable_sha256": "ac6e7eb703eed0ae7afdf4c4adfb54a44b35b3b147c3b24a82b95e8d419df0fd",
+      "architecture": "arm64",
+      "platform": "MACOS",
+      "declared_minimum_os": "14.0",
+      "signature": "linker-ad-hoc",
+      "bundled_files": 108,
+      "bundled_ontology_files": 100
+    },
+    "ipad-sim": {
+      "name": "booknook-ipad-sim-arm64-development-0.2.1.tar.gz",
+      "bytes": 12050144,
+      "sha256": "ef4720a34081eae9e9bf6806f17579b2a9dcc81cc26ed6e61afc5dadacd5a53a",
+      "bundle_identifier": "org.booknook.ipad",
+      "executable": "BookNookPad",
+      "executable_sha256": "e754acda184925110e8a5613930c252b82e77f5d52b54894833d81ad8d0a6464",
+      "architecture": "arm64",
+      "platform": "IOSSIMULATOR",
+      "declared_minimum_os": "17.0",
+      "signature": "bundle-ad-hoc",
+      "bundled_files": 109,
+      "bundled_ontology_files": 100
+    },
+    "ipad-device": {
+      "name": "booknook-ipad-device-arm64-development-0.2.1.tar.gz",
+      "bytes": 11814662,
+      "sha256": "13ae5d5898e0279fba8e607ca8bbd3e2835030a05de632c1e2577b18dc914d65",
+      "bundle_identifier": "org.booknook.ipad",
+      "executable": "BookNookPad",
+      "executable_sha256": "3f77b072ce4bcb429a5e45ad9049e55411ee34a147779a16a8060adb1f9b4611",
+      "architecture": "arm64",
+      "platform": "IOS",
+      "declared_minimum_os": "17.0",
+      "signature": "unsigned",
+      "bundled_files": 108,
+      "bundled_ontology_files": 100
+    }
+  },
+  "build_provenance": {
+    "archive_run": 46224294623,
+    "archive_job": 141225753767,
+    "archive_attempt": 1,
+    "archive_run_url": "https://github.com/bananawalnut/booknook/actions/runs/46224294623",
+    "archive_conclusion": "success",
+    "artifact_id": 15295996265,
+    "artifact_bytes": 39696509,
+    "artifact_sha256": "d3ccf4f0176e2954b7dabf06d06831a3700326d252658b9d9eb0834b6903ea4b",
+    "contract_run": 46224229657,
+    "contract_url": "https://github.com/bananawalnut/booknook/actions/runs/46224229657",
+    "contract_conclusion": "success",
+    "contract_jobs": {
+      "apple": {
+        "id": 141225542886,
+        "conclusion": "success"
+      },
+      "portable": {
+        "id": 141225543108,
+        "conclusion": "success"
+      }
+    },
+    "sdk_core": {
+      "version": "0.4.2",
+      "frozen_sdk_source": "4220266a8d7ad01d0e4e73859c8cfc2e9603c20d",
+      "relationship": "The app uses the same Rust core and SDK contracts. The app archive was built from its own source commit.",
+      "sdk_evidence": "sdk-042-public-preview-evidence.json"
+    }
+  },
+  "receiving_correction": {
+    "earlier_receipt_sha256": "22ea32796489d98de361f5b83b48e03046b9f173cfb9438ea620e0d4e69f0be1",
+    "earlier_recorded_tree": "9b1fa8675e4c5711ae3d05d1e662f047ad9fb7c7",
+    "corrected_receipt_sha256": "d038103382a9fc9641066a12184e7c15d1fc2e13f56a1ae527f4804d3b56304c",
+    "verified_tree": "940833b115e438329c819ebf9b2860998131eb15",
+    "method": "The initial receipt recorded a stale Git tree. The commit, producer run and job were checked again, all seven producer files were rehashed, and all three archives were extracted and inspected again. The archive hashes match in both observations."
+  },
+  "public_downloads": {
+    "anonymous_https": true,
+    "verified_at": "2026-11-29T05:11:07.485797+00:00",
+    "count": 8,
+    "bytes": 39698339,
+    "assets": {
+      "BUILD-PROVENANCE.json": {
+        "id": 807180655,
+        "bytes": 59243,
+        "sha256": "d6f1a1fc88678ac27cc26ba16f5a576b9493104d6d7cabf659960cf8eb969e6b",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261128.03/BUILD-PROVENANCE.json"
+      },
+      "README.md": {
+        "id": 807180504,
+        "bytes": 3636,
+        "sha256": "cd620afe136248709101ccc452744edb0398e2a9ec431631b2afefbeb6536c1d",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261128.03/README.md"
+      },
+      "RELEASE-MANIFEST.json": {
+        "id": 807180320,
+        "bytes": 2894,
+        "sha256": "bd47ced34a025f1e9f4918cc87fc22f7b92b5dfc1bc7d1a5cbf7b4dfda31cb55",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261128.03/RELEASE-MANIFEST.json"
+      },
+      "SHA256SUMS": {
+        "id": 807180113,
+        "bytes": 503,
+        "sha256": "6d40a69e40162ef34aadf1f68ca2cda0e44911c4b80cf1162f0db56f24fb039b",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261128.03/SHA256SUMS"
+      },
+      "VERIFICATION.json": {
+        "id": 807180748,
+        "bytes": 143638,
+        "sha256": "6338a87e00cfacb79a52e8b39ab92488c2365741a56b18e8bbc3951706bfeaab",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261128.03/VERIFICATION.json"
+      },
+      "booknook-ipad-device-arm64-development-0.2.1.tar.gz": {
+        "id": 807180848,
+        "bytes": 11814662,
+        "sha256": "13ae5d5898e0279fba8e607ca8bbd3e2835030a05de632c1e2577b18dc914d65",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261128.03/booknook-ipad-device-arm64-development-0.2.1.tar.gz"
+      },
+      "booknook-ipad-sim-arm64-development-0.2.1.tar.gz": {
+        "id": 807181027,
+        "bytes": 12050144,
+        "sha256": "ef4720a34081eae9e9bf6806f17579b2a9dcc81cc26ed6e61afc5dadacd5a53a",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261128.03/booknook-ipad-sim-arm64-development-0.2.1.tar.gz"
+      },
+      "booknook-mac-arm64-development-0.2.1.tar.gz": {
+        "id": 807181179,
+        "bytes": 15623619,
+        "sha256": "8f5287cba5db45b3cd3a5cf61c49f004bea86411d0fb062b0902006ceed07fe8",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261128.03/booknook-mac-arm64-development-0.2.1.tar.gz"
+      }
+    },
+    "same_draft_and_public_asset_ids": true,
+    "prior_releases_preserved": 49,
+    "prior_assets_preserved": 505,
+    "includes_published_sdk_042_and_held_app_2802": true,
+    "receipt_sha256": "029a95ca33813fe0ba61885fe103659ee86f2b61f3727a8e3602340c34dbcf70"
+  },
+  "simulator": {
+    "run": 46226337699,
+    "job": 141232142000,
+    "url": "https://github.com/bananawalnut/booknook/actions/runs/46226337699",
+    "hosted_run_conclusion": "failure",
+    "stock_method": "ShortDeskTests/testStockWelcomeAndAdd()",
+    "stock_method_result": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "runtime": "iPadOS18.6/22G86",
+    "simulator_executable_sha256": "e754acda184925110e8a5613930c252b82e77f5d52b54894833d81ad8d0a6464",
+    "controls": {
+      "welcome_enabled": true,
+      "empty_add_disabled": true,
+      "titled_add_enabled": true,
+      "typed_title_and_opened_desk": true
+    },
+    "label_rgb": "#F7F2E5",
+    "fill_rgb": "#386354",
+    "captured_contrast_ratio": 6.097919332667603,
+    "pixel_analysis": {
+      "Stock add titled enabled button": {
+        "inset_pixels": 17,
+        "old_ink_pixels": 0,
+        "solid_fill_pixels": 3623,
+        "solid_paper_pixels": 1279
+      },
+      "Stock welcome enabled button": {
+        "inset_pixels": 20,
+        "old_ink_pixels": 0,
+        "solid_fill_pixels": 20108,
+        "solid_paper_pixels": 1498
+      }
+    },
+    "screenshots": {
+      "Stock add empty disabled button": {
+        "sha256": "0297159ed6c95051c86ce7ebde301f2198d662c2618c979cdb6056ca3f7e0282",
+        "bytes": 2644,
+        "dimensions": [
+          202,
+          68
+        ]
+      },
+      "Stock add empty disabled screen": {
+        "sha256": "07de469e398e8c5706f54134660397ca71e6853c26130eb7fa516457ba459adf",
+        "bytes": 272690,
+        "dimensions": [
+          2048,
+          2732
+        ]
+      },
+      "Stock add titled enabled button": {
+        "sha256": "0d606bb3a942d9ab55241fe7bb4648fc215b688f56be314f197325ced41e0221",
+        "bytes": 3753,
+        "dimensions": [
+          202,
+          68
+        ]
+      },
+      "Stock add titled enabled screen": {
+        "sha256": "c1e29c2727ba32fb450fedefc314368d3f82f17dc37f734b9651e1e7862fa210",
+        "bytes": 355324,
+        "dimensions": [
+          2048,
+          2732
+        ]
+      },
+      "Stock welcome enabled button": {
+        "sha256": "33cefe5cfe9a4d094f94969d796ad52efd3b9e92893430c7d42afc7c9905fffa",
+        "bytes": 7911,
+        "dimensions": [
+          434,
+          100
+        ]
+      },
+      "Stock welcome enabled screen": {
+        "sha256": "2bc04acc55a493ddb36ea38038f492605ef18fc2dc74dcc895e16d7705ddd248",
+        "bytes": 230831,
+        "dimensions": [
+          2048,
+          2732
+        ]
+      }
+    },
+    "xcresult_method_summary_sha256": "fb091b4a28ba7e56df0043cf72dc54e3131ac3737356b98fd439624d2044d86a",
+    "attachment_manifest_sha256": "04f2d3e2b154916c5884bf41d7d3aad0e30eea93e401d679fcc5e18c4b844311",
+    "root_stock_visual_receipt_sha256": "98108fff2d38759f08a9e96fb059d78c869751f53c6ec7797c9460e17826a54d",
+    "standard_constrained_host": {
+      "dimensions_points": [
+        820,
+        400
+      ],
+      "result": "NONPASS",
+      "failed_assertions": 3
+    },
+    "maximum_text_AX5": "NOT_RUN_AT_PUBLICATION"
+  },
+  "receipt_sha256": {
+    "manifest": "bd47ced34a025f1e9f4918cc87fc22f7b92b5dfc1bc7d1a5cbf7b4dfda31cb55",
+    "reviewed_asset_map": "1d84aabcff2ac985510a87ef247d65bffe4be6bb821eba95d839d5b2bf9f55cd",
+    "release_notes": "e3feb2c82459908da459fdd3383ca3eab78babd18d62b6606a0be90eebcd506b",
+    "reviewed_draft": "d1a5895ce2f884f1c5a27f79ba575eb05fe9cf4ef3dbb85f813ccd8678aa0f8b",
+    "publication": "0e9755e7f4c17e83fc83ec2f317b3399df342e943bdd012ea4fe91c2092e81f2",
+    "prior_inventory": "f8749cb662b4ca08fdeef6a2584dc510b58f07557f04e31b5165d3275b2da8e0",
+    "contracts_terminal": "257ea242c86227ed2cc428f64e9bc2a58c11bc66b3a70d121a2e2e6b941380d7",
+    "fresh_audit": "1d49497aa939af9505655c1429dfb7dc5c06818a76100fbc1bc71b05a83ea824",
+    "native_receiving": "d038103382a9fc9641066a12184e7c15d1fc2e13f56a1ae527f4804d3b56304c",
+    "native_terminal": "25fa55c604ca69489fd2f1fe5db6f791223d1a0981dbc71692c1f6c21909de98",
+    "stock_visual": "98108fff2d38759f08a9e96fb059d78c869751f53c6ec7797c9460e17826a54d"
+  },
+  "scope": {
+    "distribution": {
+      "ipad_device": "unsigned; requires provisioning and signing for device installation",
+      "ipad_simulator": "bundle-ad-hoc; iOS Simulator only",
+      "mac": "linker-ad-hoc development bundle; not notarized",
+      "production_mvp": "not qualified"
+    },
+    "normal_mac": "The verified normal Mac installation at publication was build 2801.",
+    "physical_ipad": "The last verified physical installation at publication was build 1802.",
+    "minimum_runtimes": "macOS 14.0 and iOS 17.0 are deployment metadata. Actual stock UI observations in this release used iPadOS Simulator 18.6 (22G86).",
+    "open": "Physical iPad input, Pencil and keyboard, operational accounts and issuer custody, authorized remote exchange, minimum-OS execution, accessibility and endurance remain open."
+  }
+}

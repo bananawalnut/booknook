@@ -1,12 +1,14 @@
 # Native app screenshots
 
-Both captures use native Book Nook **0.2.1 Release apps** and synthetic desks.
+These are actual native Book Nook **0.2.1 Release apps**. The current images are not rendered by the constrained QA host.
 
-| Screenshot | Build | Workspace | Capture environment |
-|---|---|---|---|
-| [macOS reading desk](macos-current.jpg) | 2026112801 | *The Quiet Library* EPUB, a Margin note and a character card | macOS 26.4.1 native app window |
-| [iPad reading desk](ipad-current.png) | 2026112502 | *The Quiet Library* EPUB, a Margin note and a character card | iPad Air 13-inch (M2), iPadOS 18.6 Simulator, portrait |
+| Screenshot | Build | Visible data | Environment |
+| --- | --- | --- | --- |
+| [macOS reading desk](macos-current.jpg) | 2026112801 | The Quiet Library EPUB, a Margin note and character card in a synthetic desk | macOS 26.4.1 native app window |
+| [Current iPad welcome](ipad-welcome-2803.png) | 2026112803 | Stock empty-library welcome with warm-paper action text | iPad Air 13-inch (M2), iPadOS 18.6 Simulator, portrait |
 
-The November 28 Mac capture shows the independently verified local build 2801 from source 56e3232. The November 25 iPad capture remains the published build 2502. The Mac image preserves the native app window; the iPad image preserves the original Simulator framebuffer. Both were visually reviewed. [Capture metadata](current.json) identifies each executable, source commit and image hash. [Mac 2801 workflows](../macos-2801-workflow-evidence.json) and [SDK restore and iPadOS 18.6 reopen](../ipados-2502-runtime-evidence.json) have separate acceptance evidence. The last verified physical iPad install is [build 1802](../app-2026111802-public-preview-evidence.json); build 2502 hardware installation remains deferred.
+The Mac capture remains the independently verified normal build 2801 from source 56e3232. The iPad capture comes from the exact published build 2803 archive at source a07c79e. Its welcome/Add workflow passed on Simulator; the image retains the original XCTest attachment bytes. The root visual review measured 6.10:1 contrast on the enabled welcome and Add labels. [Capture metadata](current.json) records each executable, source commit and image hash. [Mac 2801 workflows](../macos-2801-workflow-evidence.json) and [native 2803 publication](../app-2026112803-public-preview-evidence.json) preserve their distinct scopes.
 
-Each image is tied to its capture and executable. [Build 1720 evidence](../app-2026111720-public-preview-evidence.json) · [Build 1721 evidence](../app-2026111721-public-preview-evidence.json) · [Build 1722 evidence](../app-2026111722-public-preview-evidence.json) · [Build 1724 evidence](../app-2026111724-public-preview-evidence.json) · [Build 1725 evidence](../app-2026111725-public-preview-evidence.json) · [Build 1726 evidence](../app-2026111726-public-preview-evidence.json) · [Build 1727 evidence](../app-2026111727-public-preview-evidence.json)
+The last verified physical iPad installation remains [build 1802](../app-2026111802-public-preview-evidence.json). No physical iPad update is implied. At publication, the separate 820×400 source-based host failed three assertions and its maximum-text case did not run. Those tests do not supply the screenshot above.
+
+The [earlier build 2502 reader image](ipad-current.png) and its historical entry in current.json remain available. It shows the actual older stock reader with a synthetic EPUB and character card. It is not the current iPad preview image.

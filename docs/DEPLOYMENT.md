@@ -2,6 +2,12 @@
 
 Book Nook requires no runtime Book Nook server. The native app stores SQLite and immutable content-addressed assets in Application Support. On Unix, the desk directory is owner-only. Local autosave and recovery require no signatures. Network publication and device pairing/transfer use explicitly reviewed Castalia actions.
 
+## Current downloadable previews
+
+SDK 0.4.2 provides four Rust crates, an npm package and a Swift package. All 16 SDK assets were downloaded anonymously and verified. Native preview 0.2.1 build 2026112803 provides three arm64 archives and five supporting files. All eight downloads matched. Verify files with their release checksums. [Download SDK 0.4.2](https://github.com/bananawalnut/booknook/releases/tag/v0.4.2-sdk-preview.20261128) · [Download app 2803](https://github.com/bananawalnut/booknook/releases/tag/v0.2.1-app-preview.20261128.03)
+
+The Mac archive carries a linker ad-hoc signature and lacks notarization. The Simulator archive targets iPadOS Simulator. The unsigned device archive needs provisioning and signing. The stock welcome/Add test ran on Simulator 18.6. Mac 2801 and physical iPad 1802 remain the last verified normal installations. [SDK 0.4.2 evidence](sdk-042-public-preview-evidence.json) · [App 2803 evidence](app-2026112803-public-preview-evidence.json)
+
 ## SDK 0.3.0 and ontology 0.4.0
 
 [SDK 0.3.0](https://github.com/bananawalnut/booknook/releases/tag/v0.3.0-sdk-preview.20261117) publishes six qualified packages and nine support assets. [Current ontology discovery](https://bananawalnut.github.io/booknook/ontology/discovery.json) serves the verified 91-file closure with earlier releases intact. [Release evidence](sdk-030-public-preview-evidence.json) records the hosted runs, actual download hashes, and consumer scope.
