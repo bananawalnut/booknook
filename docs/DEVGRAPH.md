@@ -2,6 +2,10 @@
 
 Initial registration was independently read back on **2026-11-13** against Book Nook source `abd2cb1928518be66eda247bea473c98413bb1a2`; the November 14 continuation below records later source and qualification checkpoints. DevGraph is the work tracker; this document is a navigation snapshot, not a replacement tracker or acceptance result.
 
+## Prepared refresh — 2026-11-28
+
+Five description-only updates are prepared for the existing project and its CI, current-package, hands-on-workflow and SDK-publication issues. They record the accepted local Mac 2801 build, qualified but unpublished SDK 0.4.1, pending source push, and remaining physical/live qualification. They have **not** changed the canonical records below. The signing identity and verifier are current, but the existing Work permissions have expired. Automatic approval review rejected the proposed temporary five-resource patch grant without explicit recipient, scope and duration approval; that approval is pending. No new permissions, lifecycle changes or EventReceipts were applied. [Prepared request evidence](devgraph-20261128-prepared-evidence.json)
+
 ## Current tracking checkpoint — 2026-11-25
 
 Eight description-only changes were signed through the configured native integration and independently read back. Each preserves its complete prior description; titles, priorities and lifecycle are unchanged. Project/booknook retains the same 24 children and existing delivery parent. All 25 checked records retain inherited membership in Arena/castalia.

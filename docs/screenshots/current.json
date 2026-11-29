@@ -13,19 +13,21 @@
       "platform": "macOS",
       "image": "macos-current.jpg",
       "format": "JPEG",
-      "sha256": "c49119b8895cb13ed59f12308e8d48cca00c374f975ea10fa99f83c3fe46b463",
+      "sha256": "ce5baf9dbc2d9dd32e5c86b7d2b0f194ffa2a00cc794dade1123c84a3ae8c4f2",
       "width": 2640,
       "height": 1720,
       "bundle_id": "org.booknook.desktop",
       "configuration": "Release",
-      "executable_sha256": "6ee338c1485aa4ef0bb30b94844639d4d00503d7b2a7a17710c0e3fcf5b8a24e",
+      "executable_sha256": "a404b8ada6a2b07291a0b224e97e9cfbfaeb7e5cc3808128de0a3a01676e9652",
       "environment": "macOS 26.4.1, native app window",
-      "app_source_revision": "2a413609323d774b9106c8fe4786b914c999c05f",
-      "capture_receipt_sha256": "92b0de0cc99dd4e757c7e3c7e6e58294da8b7d62ae41840f94fe90466a5c6cb7",
-      "original_image_sha256": "b22d08266ee4bf6eba9550db7b1803c1fd8dfc584a570885c1c9b0c740621d8f",
-      "image_processing": "EXIF and Photoshop metadata removed without changing JPEG coding/scan bytes; ICC profile and full native window retained.",
-      "app_build": "2026112502",
-      "captured_on": "2026-11-25"
+      "app_source_revision": "56e32325f950a991c04eb0e5cd9278f4c23ae36d",
+      "capture_receipt_sha256": "c5aee2a945ea7c426bfe44f447e7a757698e1119c46ce04c1e681329b79b61ea",
+      "original_image_sha256": "b3a8014827b8569e2d5e17e3199c41a69a4ee8ffb7bd7510ac1a09354033f3f2",
+      "image_processing": "EXIF, Photoshop and comment metadata removed; JPEG image/scan segments and ICC profile preserved byte for byte.",
+      "app_build": "2026112801",
+      "captured_on": "2026-11-28",
+      "source_build": "Local Release from committed source using independently qualified SDK 0.4.1 static library",
+      "root_visual_review": true
     },
     {
       "platform": "iPad",
@@ -46,7 +48,7 @@
       "root_visual_review": true
     }
   ],
-  "source_equivalence": "Each executable matches the public Release archive for the build recorded with its capture.",
+  "source_equivalence": "Mac: exact independently verified local build 2801; iPad: exact published build 2502 Release archive. Each capture records its own source, executable and image hashes.",
   "scope": "Actual Release apps using isolated synthetic workspaces. Physical install and hardware qualification have separate evidence.",
   "latest_public_build": "2026112502",
   "latest_public_source_revision": "2a413609323d774b9106c8fe4786b914c999c05f"

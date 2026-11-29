@@ -1,0 +1,43 @@
+{
+  "schema": "booknook.devgraph-prepared-refresh-evidence.v1",
+  "prepared_on": "2026-11-28",
+  "result": "PREPARED_NOT_APPLIED_APPROVAL_REQUIRED",
+  "request_manifest_sha256": "a1628b8f8b2e1afc0f4472907b9bedcda1875b37ac3ca8f4b6eea73bc6183c45",
+  "review_prefixes_sha256": "0698777b4c1f2ee3119d44de21926418272cd660dd4095aae402d08abe689df5",
+  "records": [
+    {
+      "resource": "Project/booknook",
+      "expected_version": 48
+    },
+    {
+      "resource": "Issue/booknook-ci-evidence",
+      "expected_version": 22
+    },
+    {
+      "resource": "Issue/booknook-current-packages",
+      "expected_version": 18
+    },
+    {
+      "resource": "Issue/booknook-hands-on-workflows",
+      "expected_version": 16
+    },
+    {
+      "resource": "Issue/booknook-sdk-publication",
+      "expected_version": 8
+    }
+  ],
+  "scope": "Description only, previous histories retained, same records and existing membership",
+  "facts": [
+    "Qualified SDK 0.4.1 staged but not published",
+    "Local Mac 2801 built from 56e3232 and accepted in actual native workflows",
+    "Personal library and reading preferences preserved at normal handoff",
+    "Source push and public delivery pending due unavailable local CLI routes",
+    "Physical/live-account/remote-peer/minimum-runtime gates remain open"
+  ],
+  "current_canonical_records_unchanged": true,
+  "temporary_grants_applied": false,
+  "authority_status": "Signing identity and verifier remain valid; existing Work permissions are expired",
+  "approval_block": "Automatic approval review rejected the five-resource temporary patch grant without explicit recipient/scope/duration approval",
+  "keys_and_verifier_expiry_changed": false,
+  "unsigned_event_receipts_created": false
+}

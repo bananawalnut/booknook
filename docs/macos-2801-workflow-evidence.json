@@ -1,0 +1,68 @@
+{
+  "schema": "booknook.macos-native-workflow-evidence.v1",
+  "build": "2026112801",
+  "source_commit": "56e32325f950a991c04eb0e5cd9278f4c23ae36d",
+  "source_tree": "4a82cd8b53036bf8e9ef8b5e3083b4c9c2cd92ef",
+  "build_origin": "Local Release, not a hosted or public release",
+  "executable_sha256": "a404b8ada6a2b07291a0b224e97e9cfbfaeb7e5cc3808128de0a3a01676e9652",
+  "native_sdk": {
+    "version": "0.4.1",
+    "source": "3f1806a22f441bb38ae091d3052f967515d4c11e",
+    "archive_sha256": "fc7d35193ed4f1e1f81d27a120d3322147fe6ac58007652186f02e1e55c523aa",
+    "macos_static_library_sha256": "afb84419f5e2db203a782ab4d3c009477e47dd076969934a384d3e650ff62e66"
+  },
+  "toolchain": {
+    "sdk": "26.4",
+    "swift": "Apple Swift version 6.3.1 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)\nTarget: arm64-apple-macosx26.0",
+    "xcode": "Xcode 26.4.1\nBuild version 17E202",
+    "xcodegen": "Version: 2.46.0"
+  },
+  "artifact_inspection": {
+    "architecture": "arm64",
+    "platform": "macOS",
+    "deployment_target": "14.0",
+    "signature": "linker-ad-hoc",
+    "ontology_files": 100,
+    "privacy_remap_screening": true,
+    "receipt_sha256": "1b6142dee098984c0f9d8d64cfed02a1317b0eed5475a99dab79f4b8723b2d63",
+    "bundle_license_inventory": false
+  },
+  "actual_stock_app_checks": [
+    "Unread catalog native Files restore: entire state unchanged at revision 1, zero passes/notebooks",
+    "Unread catalog cold reopen: entire state unchanged",
+    "Explicit Open desk: creates the first reading pass and notebook",
+    "EPUB/notebook/card archive native Files restore: immediate full portable export exact except restored revision 1",
+    "Original EPUB, Unicode note and all three character interpretations visible",
+    "Cold reopen records a fresh bounded reading observation; all other portable domain/social/assets exact",
+    "Occupied-desk restore shows an explicit refusal and preserves the entire export and asset tree",
+    "Native picker Cancel preserves the entire export and asset tree",
+    "Long note: keyboard append, Command-Z, Shift-Command-Z, final undo, durable export containing all original 128037 UTF16 units and expected suffix",
+    "Normal app handoff: personal state and reading preferences preserved, one process"
+  ],
+  "private_receipt_sha256": {
+    "native-unread-restore.private.json": "09a963d925581a5636fffec2b272c6a039f74e807b162cb7bbea0a0fc3c65a1b",
+    "native-unread-cold-reopen.private.json": "baf98cfb0d79a2390cacfbf77e576b0ad48e930c10e014513e0cfc0a4cfe0399",
+    "legacy-immediate-verified.private.json": "6618a2ed764e6c7967212068c14ec52f76f9743cb77a7683be970938035eb47f",
+    "legacy-cold-verified.private.json": "8f1c47657e04b4ab60d584079e63d51d80323f28ed12a3a0c4734c4b4cdfed95",
+    "negative-restores.private.json": "32b3d15ab523756d6c156be48a5c1bb9f1aa0968efa5e0318828c6c8db0bedc8",
+    "before-normal-handoff.private.json": "0fa8dba29478bd38cfe10783c17b93e034bb3f78fc629085a3e9536f63d704af",
+    "verification.private.json": "7a9e2557df9ea87c43401f62f31e7242394c347c070a888b579ca979addffb81",
+    "capture.private.json": "c5aee2a945ea7c426bfe44f447e7a757698e1119c46ce04c1e681329b79b61ea"
+  },
+  "scope_exclusions": [
+    "Physical iPad input/installation",
+    "Live account or Castalia issuer consent",
+    "Independent remote peer/device acceptance",
+    "Minimum supported OS runtime certification",
+    "Hosted build/public release verification for 2801"
+  ],
+  "public_distribution": "Pending main push and native packaging",
+  "synthetic_data_only_for_qa": true,
+  "personal_preferences": "Only the known QA pane-width change was reset; all other current settings were preserved",
+  "initial_2503_social_restore_refusal": "Independently observed before the Swift selection repair; separate from this build's checks",
+  "dependency_license_inventory": {
+    "sha256": "350bf59b5ec92bf59135e61ad0be5289405f5ba689d0124ed9ebc8188eabcd7d",
+    "location": "Reviewed source and SDK 0.4.1 release materials; this local app has not been packaged into an archive",
+    "source_file": "sdk/swift/DEPENDENCY-LICENSES.csv"
+  }
+}

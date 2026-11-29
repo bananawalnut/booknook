@@ -1,10 +1,13 @@
 <img src="assets/branding/booknook-icon.png" alt="Book Nook app icon" width="96" height="96">
 
+
 # Book Nook
 
 A native reading notebook for macOS and iPad, backed by open Rust, Swift and WASM SDKs. The notes pane is called **Margin**. Place Margin on either side of the book to suit your writing hand. Both stay visible side by side; drag the divider to adjust their widths.
 
 The implementation includes an offline reading desk, rich TextKit editing, EPUB, PDF, and legacy MOBI6 reading and annotation, character interpretation history, imports, Castalia consent, approved encrypted device transfers, Nostr social workflows, and reviewed RSS/Atom settings with offline publications. **It is not a qualified production release:** live Kindle/Audible/Castalia access, current physical input/accessibility, remote social/device sync and minimum-OS runtime checks remain open. Unavailable integrations return explicit errors. See [delivery status](docs/DELIVERY.md), the [full-plan acceptance matrix](docs/PLAN-ACCEPTANCE.md), [validation](docs/VALIDATION.md), the [decision log](docs/DECISIONS.md), the [UX review](docs/UX-REVIEW.md), and [DevGraph work tracking](docs/DEVGRAPH.md).
+
+November 28 local Mac build **2026112801** preserves unread history during restore and startup. Actual native restore, cold reopen, character history and long-note typing/undo checks pass. The normal Mac app is updated with the personal library preserved. SDK **0.4.1** is qualified and staged; source push, hosted native packaging and public release upload remain pending. [Mac acceptance](docs/macos-2801-workflow-evidence.json) · [History repair](docs/passive-reading-history-evidence.json)
 
 App preview 0.2.1 build **2026112502** adds a compact Goodreads browser, keeps navigation reachable in short Mac windows and displays Discover metadata from contributing friend ratings. All three hosted app archives and eight public downloads match. The Mac walkthrough used build 2501 for imports and Goodreads browsing, then2502 for reopen, retained history, typing and undo/redo. The personal library and reading preferences were preserved. [App preview](https://github.com/bananawalnut/booknook/releases/tag/v0.2.1-app-preview.20261125.02) · [Build evidence](docs/app-2026112502-public-preview-evidence.json) · [Mac walkthrough](docs/macos-2502-workflow-evidence.json)
 
@@ -112,7 +115,7 @@ The earlier iPad acceptance check [updated the normal app in place to 0.2.1 (202
 
 ![Book Nook iPad reading desk with a Margin note and character card alongside an EPUB](docs/screenshots/ipad-current.png)
 
-Both screenshots show published build **2026112502** using synthetic reading desks. The iPad image is from Simulator. [Capture details](docs/screenshots/README.md)
+The Mac screenshot shows the verified local build **2026112801**. The iPad screenshot shows published build **2026112502** in Simulator. Both use synthetic reading desks. [Capture details](docs/screenshots/README.md)
 
 ## Run the native apps
 

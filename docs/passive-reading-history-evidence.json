@@ -37,6 +37,7 @@
     "apps/apple/BookNook/BookNookApp.swift": "e5af8f0bc259b528118d5895adb95c0a52dbcff1e501baf30c9d34c5ebc5eba3"
   },
   "sdk_and_ontology_contract_changes": false,
-  "distribution": "Source candidate; public SDK 0.4.1 and next native preview publication pending",
-  "physical_device_qualification": false
+  "distribution": "Mac build 2801 locally verified and accepted through actual native workflows. Main push, hosted native packaging and public SDK 0.4.1 publication remain pending.",
+  "physical_device_qualification": false,
+  "actual_mac_workflow_evidence": "macos-2801-workflow-evidence.json"
 }
