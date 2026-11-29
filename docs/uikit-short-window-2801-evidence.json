@@ -1,0 +1,49 @@
+{
+  "schema": "booknook.uikit-constrained-window-qualification.v1",
+  "date_local": "2026-11-28",
+  "source_commit": "1cf2bda16d1842f4a91968519466127451a061b8",
+  "production_app_build": "2026112801",
+  "qa_host": {
+    "production_app": false,
+    "bundle_id": "org.booknook.qa.shortdesk2801",
+    "window_points": [
+      820,
+      400
+    ],
+    "configuration": "Release",
+    "platform": "arm64 iPhoneSimulator",
+    "build_exit": 0,
+    "executable_sha256": "fe289a2237bc1f4c387251a34851173e53125df683f0905cd4ba0e3b79607172",
+    "static_library_sha256": "494d3c3a33d64adebf894481807926bbfd9c680b01805f8915c18415c6cca2c0",
+    "build_receipt_sha256": "077bc17a56583a4d5ac3ecb028063e7d0ef7dda2d449ca8c0fc58e30e5a01096",
+    "resources": "Unchanged production Swift, SDK and reader/ontology resources in a private test host. A previously compiled asset catalog is reused only for this QA host.",
+    "asset_catalog_sha256": "9a871bb53b1562e10f3725ea7005d3f2f2d7ad94f52125e87efdc54de1a6ad0a",
+    "asset_catalog_source_tree": "14e95c8b9ff643b544c56fe14cda77875a2a2847"
+  },
+  "runtime": {
+    "xctest_executed": false,
+    "xctest_blocker": "Xcode reports no eligible Simulator XCTest destination, including after the existing iPadOS 18.6 QA device reached Booted.",
+    "existing_simulator_boot_ready": true,
+    "app_installed": false,
+    "app_launched": false,
+    "manual_ui_checks_executed": false,
+    "stop_reason": "Source-volume free space fell below the 2 GiB + 128 MiB reserve before the QA installation.",
+    "free_bytes_at_install_guard": 2134663168,
+    "required_reserve_bytes": 2281701376,
+    "runtime_stop_receipt_sha256": "046f9962d80b8913789f1022095c1bad1d4e10df9d59384ac900e3b3719b906a"
+  },
+  "preservation": {
+    "all_three_existing_simulators_shutdown": true,
+    "original_booknook_files_unchanged": 8,
+    "other_two_simulators_not_booted": true,
+    "original_app_not_uninstalled_or_erased": true,
+    "physical_device_actions": false,
+    "final_readback_receipt_sha256": "30f911b6dfc2c6ccaf040242e07e912c7fb272bf054a17e951b75e7109fd2787"
+  },
+  "open_acceptance": [
+    "Actual 820 x 400 UIKit layout interaction",
+    "System accessibility text size and VoiceOver",
+    "Physical iPad multitasking, Pencil and hardware keyboard"
+  ],
+  "scope": "Compilation is evidence for a private QA harness only. It does not qualify a production iPad Release app or close any UIKit runtime or physical-input scenario."
+}

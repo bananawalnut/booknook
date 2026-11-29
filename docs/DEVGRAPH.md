@@ -2,11 +2,23 @@
 
 Initial registration was independently read back on **2026-11-13** against Book Nook source `abd2cb1928518be66eda247bea473c98413bb1a2`; the November 14 continuation below records later source and qualification checkpoints. DevGraph is the work tracker; this document is a navigation snapshot, not a replacement tracker or acceptance result.
 
-## Prepared refresh — 2026-11-28
+## Tracking checkpoint — 2026-11-28
 
-Five description-only updates are prepared for the existing project and its CI, current-package, hands-on-workflow and SDK-publication issues. They record the accepted local Mac 2801 build, qualified but unpublished SDK 0.4.1, pending source push, and remaining physical/live qualification. They have **not** changed the canonical records below. The signing identity and verifier are current, but the existing Work permissions have expired. Automatic approval review rejected the proposed temporary five-resource patch grant without explicit recipient, scope and duration approval; that approval is pending. No new permissions, lifecycle changes or EventReceipts were applied. [Prepared request evidence](devgraph-20261128-prepared-evidence.json)
+Five description updates committed after explicit approval for a one-hour grant covering the existing project and four issues. Independent readback matched each approved description, including its prior history. Only the description and version changed. The earlier preparation checkpoint records the initial approval hold. [Prepared requests](devgraph-20261128-prepared-evidence.json) · [Applied updates and readback](devgraph-20261128-applied-evidence.json)
 
-## Current tracking checkpoint — 2026-11-25
+| Record | Before | After |
+|---|---:|---:|
+| Project/booknook | 48 | 49 |
+| Issue/booknook-ci-evidence | 22 | 23 |
+| Issue/booknook-current-packages | 18 | 19 |
+| Issue/booknook-hands-on-workflows | 16 | 17 |
+| Issue/booknook-sdk-publication | 8 | 9 |
+
+The descriptions record local Mac build 2801 preserving an unread catalog through restore and cold reopen. Explicitly opening the desk created its first reading pass. At this checkpoint SDK 0.4.1 was qualified and staged, and the source push and public delivery were pending. Physical iPad and Pencil checks, live account consent, minimum-OS execution and independent remote-peer qualification remained open. [Mac workflow evidence](macos-2801-workflow-evidence.json) · [Delivery status](DELIVERY.md)
+
+Each update produced an unsigned operational `EventReceipt` with outbox status `pending`. External delivery remains unverified. Policy v51 granted the five temporary patch permissions. Policy v52 revoked all five and preserved the 328 earlier rules. Both receivers matched v52. The verifier retained its key and expiry. [Revocation evidence](devgraph-20261128-applied-evidence.json)
+
+## Tracking checkpoint — 2026-11-25
 
 Eight description-only changes were signed through the configured native integration and independently read back. Each preserves its complete prior description; titles, priorities and lifecycle are unchanged. Project/booknook retains the same 24 children and existing delivery parent. All 25 checked records retain inherited membership in Arena/castalia.
 

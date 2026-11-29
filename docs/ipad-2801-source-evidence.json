@@ -1,0 +1,63 @@
+{
+  "schema": "booknook.ipad-source-qualification-evidence.v1",
+  "app_build": "2026112801",
+  "app_version": "0.2.1",
+  "source_commit": "56e32325f950a991c04eb0e5cd9278f4c23ae36d",
+  "source_tree_documentation_head": "1cf2bda16d1842f4a91968519466127451a061b8",
+  "architecture": "arm64",
+  "deployment_target": "17.0",
+  "device_family": 2,
+  "target": "BookNookPad",
+  "sdk_source_commit": "3f1806a22f441bb38ae091d3052f967515d4c11e",
+  "sdk_version": "0.4.1",
+  "sdk_tar_sha256": "fc7d35193ed4f1e1f81d27a120d3322147fe6ac58007652186f02e1e55c523aa",
+  "toolchain": {
+    "swift": "Apple Swift version 6.3.1 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)\nTarget: arm64-apple-macosx26.0",
+    "xcode": "Xcode 26.4.1\nBuild version 17E202",
+    "xcodegen": "Version: 2.46.0"
+  },
+  "targets": {
+    "iphoneos": {
+      "build": {
+        "exit": 65,
+        "log_sha256": "b85f7555ff3ec4c90b1f87b10054b9a2db70643aa4331ee18f7459a48c54f92c",
+        "receipt_sha256": "dfe5e159938a58295ea4e525e7760af05573a9718e4da0007d557d9504852dea"
+      },
+      "code_signing_allowed": "NO",
+      "sdk": "iphoneos26.4",
+      "static_library_sha256": "f3b8c1621ea46f77da11aa2120a994be1fa5df53d3c45848be3d27e362f02e4b",
+      "typecheck": {
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_sha256": "b5510c42899c28c502167646898221d4eef1959e7bb4fd9b1e36ef33c9061416"
+      }
+    },
+    "iphonesimulator": {
+      "build": {
+        "exit": 65,
+        "log_sha256": "b732c565083487c6fb63cba979cc0fc2bc3ddc908b83ed0bdc64f8053a17339a",
+        "receipt_sha256": "639a7d027f0f3be72c2d7cdbfa1e4bc00514024845864a8e946c25fe51cac991"
+      },
+      "code_signing_allowed": "YES",
+      "sdk": "iphonesimulator26.4",
+      "static_library_sha256": "494d3c3a33d64adebf894481807926bbfd9c680b01805f8915c18415c6cca2c0",
+      "typecheck": {
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_sha256": "a683608017b5934392f36652fec75e30be7696ee004e78fd50ad483d0b0b5d2b"
+      }
+    }
+  },
+  "blocker": {
+    "asset_catalog": "apps/apple/Assets.xcassets",
+    "diagnostic": "No simulator runtime version from [\"22G86\"] available to use with iphonesimulator SDK version 23E252",
+    "scope": "Both actual BookNookPad target-based builds resolved the SDK and reached asset compilation. The earlier signing-fixture destination error did not establish this dependency.",
+    "stage": "CompileAssetCatalogVariant",
+    "tool": "actool"
+  },
+  "qualified_release_app": false,
+  "runtime_exercised": false,
+  "account_or_profile_status_evaluated": false,
+  "independent_receipt_sha256": "a3850e6797f670067e6f54d240b02234b3c0d8310ed6a42d28ce8d732601fc7c",
+  "scope": "Both target builds resolved their installed SDK and reached asset compilation. Separate full Swift source typechecks passed; no iPad app installation, simulator boot, Pencil input or runtime acceptance is inferred."
+}

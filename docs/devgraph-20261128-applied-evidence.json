@@ -1,0 +1,74 @@
+{
+  "schema": "booknook.devgraph-applied-refresh-evidence.v1",
+  "checkpoint_date": "2026-11-28",
+  "verified_at_utc": "2026-11-29T01:28:23.579704+00:00",
+  "result": "APPLIED_READ_BACK_AND_TEMPORARY_PERMISSIONS_REVOKED",
+  "operation": "devgraph.work.patch.v1",
+  "records": [
+    {
+      "resource": "Project/booknook",
+      "before_version": 48,
+      "after_version": 49,
+      "description_sha256": "682ff9d4a5269d1f9c92fdf7e6bf9d5248e5a8fb8ff6fed2aa1ac3ce54a61d62"
+    },
+    {
+      "resource": "Issue/booknook-ci-evidence",
+      "before_version": 22,
+      "after_version": 23,
+      "description_sha256": "db86d27341fea3a7cea1b8f6d70408945243df671b45ba8650b47b9362019c31"
+    },
+    {
+      "resource": "Issue/booknook-current-packages",
+      "before_version": 18,
+      "after_version": 19,
+      "description_sha256": "b6c66b576de18b9d802df1f687ce7ff3b3f4baf3d4241d0431e4827aa2defed0"
+    },
+    {
+      "resource": "Issue/booknook-hands-on-workflows",
+      "before_version": 16,
+      "after_version": 17,
+      "description_sha256": "c7bb12141e0281c8f59a6d54cce0f239f8032a8cbd1c07d8d461d4ec6ee93874"
+    },
+    {
+      "resource": "Issue/booknook-sdk-publication",
+      "before_version": 8,
+      "after_version": 9,
+      "description_sha256": "ae8d585f7106747008ff1db6a98faaff91d38fbf093af098552cf9607244363b"
+    }
+  ],
+  "canonical_readback": {
+    "approved_descriptions_match": true,
+    "previous_descriptions_retained_verbatim": true,
+    "only_other_field_changed": "version"
+  },
+  "temporary_permissions": {
+    "scope": "devgraph.work.patch.v1 on the five exact resources listed above",
+    "approved_window_hours": 1,
+    "prior_policy_version": 50,
+    "grant_policy_version": 51,
+    "post_revocation_policy_version": 52,
+    "prior_rules_preserved": 328,
+    "temporary_rules_revoked": 5,
+    "active_temporary_rules": 0,
+    "verified_receiver_policy_versions": {
+      "v1": 52,
+      "v2": 52
+    },
+    "verifier_key_and_expiry_preserved": true,
+    "registry_fields_changed_since_prior_policy": [
+      "not_before"
+    ]
+  },
+  "operational_receipts": {
+    "type": "EventReceipt",
+    "count": 5,
+    "signed": false,
+    "local_commit_verified": true,
+    "outbox_status": "pending",
+    "external_delivery_verified": false
+  },
+  "request_manifest_sha256": "a1628b8f8b2e1afc0f4472907b9bedcda1875b37ac3ca8f4b6eea73bc6183c45",
+  "dispatch_summary_sha256": "a1cc3784b7b54683a8c605d18bf81533abe3005395c5c354e74edbfeaa1b7384",
+  "independent_post_revocation_readback_sha256": "49cf6e5c55f5bc0fed9cefd7460f0ae016363ebae799805b99899224f210a0a2",
+  "preparation_checkpoint": "devgraph-20261128-prepared-evidence.json"
+}
