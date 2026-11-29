@@ -65,6 +65,9 @@ fn advance_delivery_cursor(c: &Connection, id: &str) -> Result<()> {
 }
 fn load(c: &Connection) -> Result<SocialState> {
     schema(c)?;
+    read_state(c)
+}
+fn read_state(c: &Connection) -> Result<SocialState> {
     let raw: String = c.query_row("SELECT json FROM social_state WHERE id=1", [], |r| r.get(0))?;
     let state = booknook_core::strict_parse(raw.as_bytes())?;
     social::validate(&state)?;
@@ -251,6 +254,9 @@ fn keys(secret: &[u8]) -> Result<Keys> {
 }
 fn documents(c: &Connection) -> Result<Vec<(BindingDocument, u64)>> {
     schema(c)?;
+    read_documents(c)
+}
+fn read_documents(c: &Connection) -> Result<Vec<(BindingDocument, u64)>> {
     let mut q = c.prepare("SELECT json,minimum_version FROM social_bindings ORDER BY holder")?;
     let rows = q.query_map([], |r| Ok((r.get::<_, String>(0)?, unsigned(r, 1)?)))?;
     rows.map(|r| {
@@ -261,6 +267,9 @@ fn documents(c: &Connection) -> Result<Vec<(BindingDocument, u64)>> {
 }
 fn history(c: &Connection) -> Result<Vec<BindingHistory>> {
     schema(c)?;
+    read_history(c)
+}
+fn read_history(c: &Connection) -> Result<Vec<BindingHistory>> {
     let mut query =
         c.prepare("SELECT json,retired_at FROM social_binding_history ORDER BY holder,version")?;
     query
@@ -1191,9 +1200,16 @@ impl Desk {
     }
 }
 
-pub(crate) fn export_bundle(connection: &Connection) -> Result<serde_json::Value> {
-    let state = load(connection)?;
-    let bindings = documents(connection)?
+pub(crate) fn archive_read_transaction(c: &mut Connection) -> Result<rusqlite::Transaction<'_>> {
+    schema(c)?;
+    Ok(c.transaction_with_behavior(TransactionBehavior::Deferred)?)
+}
+
+pub(crate) fn export_bundle(connection: &rusqlite::Transaction<'_>) -> Result<serde_json::Value> {
+    let state = read_state(connection)?;
+    #[cfg(test)]
+    export_tests::after_read("social");
+    let bindings = read_documents(connection)?
         .into_iter()
         .map(|(document, minimum_version)| ArchiveBinding {
             document,
@@ -1215,7 +1231,7 @@ pub(crate) fn export_bundle(connection: &Connection) -> Result<serde_json::Value
         state,
         bindings,
         pending,
-        binding_history: history(connection)?,
+        binding_history: read_history(connection)?,
     })?;
     validate_archive_bundle(&value)?;
     Ok(value)
@@ -1957,7 +1973,11 @@ mod tests {
         removed.remove("event-0049");
         assert_eq!(delivery_page(&removed, Some("event-0049"))[0], "event-0050");
     }
-    fn approved_binding(keys: &Keys, version: u64, at: u64) -> (BindingDocument, AuthorityPolicy) {
+    pub(super) fn approved_binding(
+        keys: &Keys,
+        version: u64,
+        at: u64,
+    ) -> (BindingDocument, AuthorityPolicy) {
         let binding = KeyBinding {
             schema: "booknook.nostr-binding.v1".into(),
             castalia_holder: synthetic::actor(2),
@@ -1981,7 +2001,7 @@ mod tests {
     }
     #[test]
     fn renewed_binding_retains_historical_evidence_and_rejects_later_old_key_use() {
-        let connection = Connection::open_in_memory().unwrap();
+        let mut connection = Connection::open_in_memory().unwrap();
         let old = Keys::parse(&"03".repeat(32)).unwrap();
         let new = Keys::parse(&"04".repeat(32)).unwrap();
         let (first, policy) = approved_binding(&old, 1, 100);
@@ -2010,11 +2030,18 @@ mod tests {
         };
         assert!(historical_sender(&senders, &event(110)).is_some());
         assert!(historical_sender(&senders, &event(151)).is_none());
-        let archive = export_bundle(&connection).unwrap();
+        let archive = export_bundle(&archive_read_transaction(&mut connection).unwrap()).unwrap();
         let mut target = Connection::open_in_memory().unwrap();
         let transaction = target.transaction().unwrap();
         write_archive_bundle(&transaction, &archive).unwrap();
         transaction.commit().unwrap();
-        assert_eq!(export_bundle(&target).unwrap(), archive);
+        assert_eq!(
+            export_bundle(&archive_read_transaction(&mut target).unwrap()).unwrap(),
+            archive
+        );
     }
 }
+
+#[cfg(test)]
+#[path = "export_tests.rs"]
+pub(crate) mod export_tests;

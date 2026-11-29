@@ -75,7 +75,9 @@ The existing [commit-pinned raw download mirror](https://raw.githubusercontent.c
 
 ### Remote JSON-LD 1.1
 
-The current 0.4.0 discovery serves 91 files that match the repository and all three build 1716 Apple archive inventories. The standard HTTPS document loader in jsonld.js 9.0.0 produced the same canonical RDF graphs from the public and offline Book Nook files. The check resolved the 0.3.0 release URN through discovery and verified the published Zenith v0.6.0 graph and its remote context. All 16 upstream files matched their hashes in the v0.6.0 manifest, whose advertised bundle digest matches the Book Nook pin. [Verification evidence](ontology-jsonld-public-evidence.json) · [JSON-LD 1.1 processing](https://www.w3.org/TR/json-ld11-api/)
+Ontology 0.5.0 has 100 publicly retrieved files matching the offline source. The standard jsonld.js 9.0.0 HTTPS loader processed all five Book Nook release graphs and three standalone contexts, including the inline 0.5.0 context, ISBN-history classes and release/Castalia imports. Canonical RDF matched offline. The ontology and processor test are unchanged from that qualified source. Zenith v0.6.0 and its remote context were also processed; all 16 upstream manifest files matched their individual hashes, and the advertised bundle digest matched Book Nook’s pin. [Current hosted and JSON-LD evidence](isbn-history-hosted-evidence.json)
+
+The earlier 0.4.0/build 1716 checkpoint verified 91 files and four release graphs. Its original hashes and scopes remain in [historical processing evidence](ontology-jsonld-public-evidence.json).
 
 The Book Nook contexts preserve the upstream IRIs for `Entity`, `Person`, `Agent`, `Organization`, and `Actor`. Zenith declares `Actor` equivalent to `Entity`. Book Nook’s typed directory input normalizes the alias separately, and a literary `Character` remains a `LiteraryEntity`. RDF attribution conveys descriptive identity. Castalia permissions require verified approval. [Castalia mapping](../ontology/v0.1.0/castalia-mapping.json)
 

@@ -1,5 +1,11 @@
 # Validation record
 
+## Native storage source qualification — 2026-11-28
+
+SDK 0.4.2 candidate source passes the complete native library/integration suite: 168 passed, zero failures, five helper/opt-in declarations ignored. Strict all-target Clippy, formatting and the 375-package source license inventory pass. Frozen 571353a reproduces three actual COMMIT-refusal attachment failures and two deterministic mixed-revision exports. The repaired source also passes attachment process termination on both sides of commit, unrelated-edit reopen recovery and double-error obstruction preservation. The first full candidate run caught a changed legacy MOBI diagnostic; the production message was corrected, its assertion retained, and the final complete suite passed. These are source-linked macOS tests, not fresh Release/archive or public-delivery qualification. [Native evidence](native-storage-042-evidence.json)
+
+The isolated startup comparison uses the same qualified SDK 0.4.1 library for both sides. The original title-only comparison fails deterministically; the immutable-ID tie-breaker passes same-title imports, passive reopen and currently-reading priority. The full current-source Swift workflow, reader ink-anchor and Mac sidebar-layout entries all pass against the repaired development library. No Release/archive or stock-app interaction is inferred. [Swift source evidence](swift-042-source-evidence.json) [Startup evidence](startup-book-order-evidence.json)
+
 ## Goodreads browser source check — November 20, 2026
 
 The complete native app passes macOS 14 and iPadOS 17 target typechecks with warnings treated as errors. The standalone `test-goodreads-browser.sh` runs real WebKit against a synthetic page: observed history and back/forward controls, insecure navigation refusal with a redacted notice, isolated cookies and persistence across process restart. Its disposable website store is removed after the run. The Apple workflow includes this check.

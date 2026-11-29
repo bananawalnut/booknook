@@ -89,6 +89,37 @@ impl Store {
         booknook_core::validate(&state)?;
         Ok(state)
     }
+    /// Write the checked revision inside the caller's existing SQLite transaction.
+    pub(crate) fn write_revision(
+        tx: &rusqlite::Transaction<'_>,
+        expected: u64,
+        state: &State,
+    ) -> booknook_core::Result<String> {
+        booknook_core::validate(state)?;
+        let json = serde_json::to_string(state)?;
+        if json.len() > booknook_core::MAX_JSON_BYTES {
+            return Err(booknook_core::Error::Invalid(
+                "Desk exceeds the development build's 128 MiB state limit; nothing was committed"
+                    .into(),
+            ));
+        }
+        let revision = i64::try_from(state.revision)
+            .map_err(|_| booknook_core::Error::Invalid("Revision exceeds SQLite range".into()))?;
+        let expected = i64::try_from(expected)
+            .map_err(|_| booknook_core::Error::Invalid("Revision exceeds SQLite range".into()))?;
+        let count = tx
+            .execute(
+                "UPDATE desk SET revision=?1,json=?2 WHERE singleton=1 AND revision=?3",
+                params![revision, &json, expected],
+            )
+            .map_err(storage_error)?;
+        if count != 1 {
+            return Err(booknook_core::Error::Conflict(
+                "Local store changed. Reload and retry.".into(),
+            ));
+        }
+        Ok(json)
+    }
     pub fn save(&mut self, expected: u64, state: &State) -> Result<()> {
         Ok(self.compare_and_save(expected, state)?)
     }
@@ -159,35 +190,13 @@ impl NotebookStorage for Store {
         Self::load_from(&self.connection)
     }
     fn compare_and_save(&self, expected: u64, state: &State) -> booknook_core::Result<()> {
-        booknook_core::validate(state)?;
-        let json = serde_json::to_string(state)?;
-        if json.len() > booknook_core::MAX_JSON_BYTES {
-            return Err(booknook_core::Error::Invalid(
-                "Desk exceeds the development build's 128 MiB state limit; nothing was committed"
-                    .into(),
-            ));
-        }
-        let revision = i64::try_from(state.revision)
-            .map_err(|_| booknook_core::Error::Invalid("Revision exceeds SQLite range".into()))?;
-        let expected = i64::try_from(expected)
-            .map_err(|_| booknook_core::Error::Invalid("Revision exceeds SQLite range".into()))?;
         // rusqlite's shared-reference transaction still rejects nested transactions. The
         // revision predicate is the atomic concurrency boundary for independent handles.
         let tx = self
             .connection
             .unchecked_transaction()
             .map_err(storage_error)?;
-        let count = tx
-            .execute(
-                "UPDATE desk SET revision=?1,json=?2 WHERE singleton=1 AND revision=?3",
-                params![revision, json, expected],
-            )
-            .map_err(storage_error)?;
-        if count != 1 {
-            return Err(booknook_core::Error::Conflict(
-                "Local store changed. Reload and retry.".into(),
-            ));
-        }
+        Self::write_revision(&tx, expected, state)?;
         tx.commit().map_err(storage_error)?;
         Ok(())
     }

@@ -1,0 +1,41 @@
+{
+  "schema": "booknook.startup-order-qualification.v1",
+  "base_commit": "571353a67cccaa928ee81952fa65d185e0ef6f56",
+  "candidate_app_build": "2026112802",
+  "platform": "arm64 macOS source-linked Swift",
+  "behavior": "Localized case-insensitive equivalent book titles use immutable book ID as a secondary order. Passive startup consistently chooses the same stored notebook at equal shelf priority without mutating its history.",
+  "test_setup": [
+    "Two distinct source book IDs with case-equivalent titles and separate notebooks",
+    "Both CSV import orders",
+    "Explicit comparison assertion independent of dictionary hash seed",
+    "Fresh DeskModel/DeskRepository reopen with exact unchanged revision, pass and notebook counts",
+    "A currently-reading book takes priority even when its ID sorts later"
+  ],
+  "baseline": "Exact original title-only predicate fails the deterministic comparison assertion, without relying on random dictionary order.",
+  "red": {
+    "exit": -5,
+    "executable_sha256": "1b9c846d1060910b9231968e888d1d558bf4c9adae2483c0bdaba1a75324b1dc",
+    "log_sha256": "0971a32d84acb138edf983f5913c303d7d8a81808034a27e3d4db5c95fc13199"
+  },
+  "green": {
+    "exit": 0,
+    "executable_sha256": "7dce97702477f125475334fd15f25270d37fac15eb0c2b9c12eb5161b6b8edfd",
+    "log_sha256": "40f9f6c271b732ce54bc186449bec420da1e13b513fe74c244fe18fb36c258a1"
+  },
+  "comparison_receipt_sha256": "0353ef3e2f68c03675b42dd42a15ad00c6a19f4684eca5b024c20adb73f137ba",
+  "inputs_manifest_sha256": "243dbd1927f851cd33ac62b2a9f8278bd0b82b921904efe5309b09b403c12c51",
+  "static_library": {
+    "sdk_version": "0.4.1",
+    "sha256": "afb84419f5e2db203a782ab4d3c009477e47dd076969934a384d3e650ff62e66",
+    "scope": "Already qualified SDK used identically for both sides to isolate the Swift comparison behavior; does not qualify new042 package execution."
+  },
+  "sha256_by_repository_path": {
+    "apps/apple/BookNook/Models.swift": "25918c85d1b4f750906e30afa004240645406a1ad9279ae018922b098ee9f894",
+    "tests/DeskStartupAcceptance.swift": "c05f94dc4c7e0aa56fb2d186c6e149707fb137373a012dcc0b91ae194d8420f1"
+  },
+  "limits": [
+    "Deterministic fallback, not persistence of the last-selected book",
+    "Localized ordering is intentional; no cross-locale title-order equivalence claimed",
+    "No actual stock app, physical iPad or new Release/package qualification inferred"
+  ]
+}

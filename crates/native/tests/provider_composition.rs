@@ -286,3 +286,136 @@ fn real_recommendation_and_identity_call_sites_use_minimized_provider_inputs() {
     assert!(!raw.contains("private_key"));
     assert!(snapshot(&desk).books.is_empty());
 }
+
+fn attachment_refusal(provider: bool, referenced_mobi: bool) {
+    let root = Temp::new();
+    let (bytes, name, mime) = if referenced_mobi {
+        (
+            include_bytes!("fixtures/mobi6-reader.mobi").as_slice(),
+            "fixture.mobi",
+            booknook_core::model::MOBI6_MEDIA_TYPE,
+        )
+    } else {
+        (
+            include_bytes!("fixtures/restore-sample.epub").as_slice(),
+            "fixture.epub",
+            "application/epub+zip",
+        )
+    };
+    let desk = Desk::with_providers(
+        root.path(),
+        Box::new(Host {
+            capture: Arc::new(Capture::default()),
+            bytes: bytes.to_vec(),
+        }),
+        1,
+    )
+    .unwrap();
+    let catalog = runtime()
+        .block_on(desk.provider_fetch("synthetic.library".into(), op()))
+        .unwrap();
+    desk.provider_commit_catalog(catalog.response_json).unwrap();
+    let book = snapshot(&desk).books.keys().next().unwrap().clone();
+    let file = root.0.join(name);
+    std::fs::write(&file, bytes).unwrap();
+    let asset = root.0.join("assets").join(booknook_core::digest(bytes));
+    let reader = asset.join("mobi6-v1/book.xhtml");
+    if referenced_mobi {
+        desk.import_content(book.clone(), file.to_str().unwrap().into())
+            .unwrap();
+        desk.execute(
+            json!({"op":"add_book","title":"Second reference","author":"Reader","at":1})
+                .to_string(),
+        )
+        .unwrap();
+        let second = snapshot(&desk)
+            .books
+            .keys()
+            .find(|id| **id != book)
+            .unwrap()
+            .clone();
+        desk.import_content(second, file.to_str().unwrap().into())
+            .unwrap();
+        std::fs::write(&reader, b"pre-existing stale derivative").unwrap();
+    }
+    let fetch = || {
+        runtime()
+            .block_on(desk.provider_fetch(
+                "synthetic.library".into(),
+                json!({"kind":"content","source_id":name,"media_type":mime}).to_string(),
+            ))
+            .unwrap()
+    };
+    let attach = || {
+        if provider {
+            let read = fetch();
+            desk.provider_commit_content(read.response_json, read.content_bytes, book.clone())
+        } else {
+            desk.import_content(book.clone(), file.to_str().unwrap().into())
+        }
+    };
+    let before = desk.snapshot().unwrap();
+    let db = rusqlite::Connection::open(root.0.join("booknook.sqlite")).unwrap();
+    db.execute_batch("CREATE TABLE test_parent(id INTEGER PRIMARY KEY); CREATE TABLE test_child(parent REFERENCES test_parent(id) DEFERRABLE INITIALLY DEFERRED); CREATE TRIGGER test_refuse AFTER UPDATE ON desk BEGIN INSERT INTO test_child VALUES(1); END;").unwrap();
+    let err = attach().unwrap_err();
+    assert!(
+        err.to_string().contains("FOREIGN KEY constraint failed"),
+        "{err}"
+    );
+    assert_eq!(desk.snapshot().unwrap(), before);
+    let entries = || std::fs::read_dir(root.0.join("assets")).unwrap().count();
+    if referenced_mobi {
+        assert_eq!(
+            std::fs::read(&reader).unwrap(),
+            b"pre-existing stale derivative"
+        );
+        assert_eq!(std::fs::read(asset.join("original.mobi")).unwrap(), bytes);
+        assert_eq!(entries(), 1);
+    } else {
+        assert_eq!(
+            entries(),
+            0,
+            "failed attachment left a live file or pending journal"
+        );
+    }
+    db.execute_batch("DROP TRIGGER test_refuse").unwrap();
+    if provider {
+        let stale = fetch();
+        let other = Desk::new(root.path()).unwrap();
+        let mut settings: serde_json::Value =
+            serde_json::from_str(&other.connection_settings().unwrap()).unwrap();
+        settings["nostr_relays"] = json!(["wss://changed.example"]);
+        other
+            .save_connection_settings(settings.to_string())
+            .unwrap();
+        assert!(
+            desk.provider_commit_content(stale.response_json, stale.content_bytes, book.clone())
+                .is_err()
+        );
+        assert_eq!(desk.snapshot().unwrap(), before);
+        assert_eq!(entries(), usize::from(referenced_mobi));
+    }
+    attach().unwrap();
+    assert_eq!(entries(), 1);
+    if referenced_mobi {
+        assert_ne!(
+            std::fs::read(reader).unwrap(),
+            b"pre-existing stale derivative"
+        );
+    } else {
+        assert_eq!(std::fs::read(asset.join("original.epub")).unwrap(), bytes);
+    }
+}
+
+#[test]
+fn direct_attachment_refused_commit_retains_asset_tree() {
+    attachment_refusal(false, false);
+}
+#[test]
+fn provider_attachment_refused_commit_retains_asset_tree() {
+    attachment_refusal(true, false);
+}
+#[test]
+fn referenced_mobi_attachment_refused_commit_retains_derivative() {
+    attachment_refusal(false, true);
+}

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Coordinate the portable restore's SQLite commit with its content-addressed files.
-//! Only an empty library can be restored. Committed references therefore tell recovery
-//! exactly which prepared additions to keep, without changing the public archive or DB.
+//! Empty-desk restores infer commit from restored references. Content attachments
+//! can repair existing references, so their journal carries a SQLite commit token.
 use crate::{NativeError, PortableArchive, Result, content, social_bridge, store::Store};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use booknook_core::model::{ContentAsset, MOBI6_MEDIA_TYPE};
@@ -71,6 +71,7 @@ fn plan_asset(
     work: &Path,
     asset: &ContentAsset,
     bytes: &[u8],
+    original_mismatch: &str,
 ) -> Result<Option<Change>> {
     let live = root.join("assets").join(&asset.id);
     match fs::symlink_metadata(&live) {
@@ -81,7 +82,7 @@ fn plan_asset(
     }
     let kind = content::ContentKind::from_media_type(&asset.media_type)?;
     if !content::file_matches(&live.join(kind.original_name()), bytes)? {
-        return Err(error("Stored asset original differs from the backup"));
+        return Err(error(original_mismatch));
     }
     if asset.media_type != MOBI6_MEDIA_TYPE {
         if asset.spine.iter().any(|path| !live.join(path).is_file()) {
@@ -120,12 +121,17 @@ fn plan_asset(
     Ok(Some(Change::ReplaceMobiReader))
 }
 
-fn prepare(root: &Path, archive: &PortableArchive) -> Result<Plan> {
+fn begin_work(root: &Path) -> Result<std::path::PathBuf> {
     let work = root.join("assets").join(WORK);
     fs::create_dir(&work)?;
     fs::create_dir(work.join(OWNER))?;
     fs::create_dir(work.join("previous"))?;
     fs::create_dir(work.join("assets"))?;
+    Ok(work)
+}
+
+fn prepare(root: &Path, archive: &PortableArchive) -> Result<Plan> {
+    let work = begin_work(root)?;
     let mut plan = Plan::new();
     let mut prepared = BTreeMap::new();
     for expected in archive
@@ -153,17 +159,41 @@ fn prepare(root: &Path, archive: &PortableArchive) -> Result<Plan> {
         if actual != *expected {
             return Err(error("Export asset metadata mismatch"));
         }
-        if let Some(change) = plan_asset(root, &work, &actual, &bytes)? {
+        if let Some(change) = plan_asset(
+            root,
+            &work,
+            &actual,
+            &bytes,
+            "Stored asset original differs from the backup",
+        )? {
             plan.insert(actual.id.clone(), change);
         }
         prepared.insert(actual.id.clone(), actual);
     }
-    let mut file = File::create(work.join(PLAN))?;
-    file.write_all(&serde_json::to_vec(&plan)?)?;
-    sync_tree(&work)?;
-    fs::rename(&work, root.join("assets").join(PENDING))?;
-    sync_dir(&root.join("assets"))?;
+    seal_work(root, &work, &plan)?;
     Ok(plan)
+}
+
+fn seal_work(root: &Path, work: &Path, journal: &impl Serialize) -> Result<()> {
+    let mut file = File::create(work.join(PLAN))?;
+    file.write_all(&serde_json::to_vec(journal)?)?;
+    sync_tree(work)?;
+    fs::rename(work, root.join("assets").join(PENDING))?;
+    sync_dir(&root.join("assets"))
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AttachmentJournal {
+    attachment_token: String,
+    changes: Plan,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum Journal {
+    Attachment(AttachmentJournal),
+    Restore(Plan),
 }
 
 fn publish(root: &Path, plan: &Plan) -> Result<()> {
@@ -285,15 +315,44 @@ pub(crate) fn recover_locked(root: &Path, tx: &Transaction<'_>) -> Result<()> {
     let work = root.join("assets").join(WORK);
     if pending.try_exists()? {
         require_owned(&pending, true)?;
-        let state = Store::load_from(tx)?;
-        let keep: BTreeSet<_> = state
-            .editions
-            .values()
-            .flat_map(|e| &e.assets)
-            .map(|a| &a.id)
-            .collect();
-        let plan: Plan =
+        let journal: Journal =
             serde_json::from_slice(&crate::portable::read_bounded(&pending.join(PLAN))?)?;
+        let mut keep = BTreeSet::new();
+        let plan = match journal {
+            Journal::Restore(plan) => {
+                let state = Store::load_from(tx)?;
+                keep.extend(
+                    state
+                        .editions
+                        .into_values()
+                        .flat_map(|e| e.assets)
+                        .map(|a| a.id),
+                );
+                plan
+            }
+            Journal::Attachment(journal) => {
+                if journal.changes.len() != 1
+                    || journal.attachment_token.len() != 32
+                    || !journal
+                        .attachment_token
+                        .bytes()
+                        .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+                {
+                    return Err(error("Invalid content attachment journal"));
+                }
+                // The marker table itself may have rolled back on the first failed attachment.
+                let exists: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='asset_attachment_commit')", [], |r| r.get(0))?;
+                if exists
+                    && tx.execute(
+                        "DELETE FROM asset_attachment_commit WHERE singleton=1 AND token=?1",
+                        [&journal.attachment_token],
+                    )? == 1
+                {
+                    keep.extend(journal.changes.keys().cloned());
+                }
+                journal.changes
+            }
+        };
         validate_undo(root, &pending, &plan)?;
         for (id, change) in plan {
             if keep.contains(&id) {
@@ -410,6 +469,10 @@ pub(crate) fn archive(store: &mut Store, mut archive: PortableArchive) -> Result
     }
     Ok(json)
 }
+
+#[path = "attachment.rs"]
+mod attachment;
+pub(crate) use attachment::attach;
 
 #[cfg(all(test, unix))]
 #[path = "restore_tests.rs"]

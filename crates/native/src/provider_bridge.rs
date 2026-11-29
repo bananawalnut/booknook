@@ -308,42 +308,7 @@ impl Desk {
             return Err(Error::Invalid("Expected content result".into()).into());
         };
         let mut store = self.lock()?;
-        crate::restore::recover(&mut store)?;
-        let settings = crate::connection_bridge::load(&store.connection)?;
-        runtime.check_read(
-            &execution,
-            &booknook_core::digest(serde_json::to_string(&settings)?.as_bytes()),
-        )?;
-        let mut state = store.load()?;
-        let revision = state.revision;
-        if !state.books.contains_key(&book_id) {
-            return Err(Error::NotFound("Book/edition missing".into()).into());
-        }
         let kind = crate::content::ContentKind::from_media_type(media_type)?;
-        let asset = crate::content::import(&store.root, &content_bytes, kind)?;
-        if !state
-            .editions
-            .values()
-            .any(|e| e.book_id == book_id && e.assets.iter().any(|a| a.id == asset.id))
-        {
-            let edition_id = format!("{}:content:{}", book_id, asset.sha256);
-            state.editions.insert(
-                edition_id.clone(),
-                booknook_core::model::Edition {
-                    id: edition_id.clone(),
-                    book_id: book_id.clone(),
-                    identifiers: vec![],
-                    language: None,
-                    assets: vec![asset],
-                },
-            );
-            state
-                .books
-                .get_mut(&book_id)
-                .unwrap()
-                .edition_ids
-                .push(edition_id);
-        }
         let evidence = booknook_core::model::ImportEvidence {
             provider_connection_id: execution.request.connection_id.clone(),
             source: booknook_core::model::SourceRef {
@@ -362,21 +327,20 @@ impl Desk {
                 ("sha256".into(), sha256.clone()),
             ]),
         };
-        let book = state.books.get_mut(&book_id).unwrap();
-        if !book.provenance.iter().any(|old| {
-            old.digest == evidence.digest
-                && old.source == evidence.source
-                && old.provider_connection_id == evidence.provider_connection_id
-        }) {
-            book.provenance.push(evidence);
-        }
-        state.revision += 1;
-        store.save_for_provider(
-            revision,
-            &state,
-            &runtime.pending[&execution.request.request_id].settings_digest,
-        )?;
-        Ok(serde_json::to_string(&state)?)
+        crate::restore::attach(
+            &mut store,
+            &book_id,
+            &content_bytes,
+            kind,
+            Some(evidence),
+            |tx| {
+                let settings = crate::connection_bridge::load(tx)?;
+                runtime.check_read(
+                    &execution,
+                    &booknook_core::digest(serde_json::to_string(&settings)?.as_bytes()),
+                )
+            },
+        )
     }
     pub fn provider_attach_audio(
         &self,

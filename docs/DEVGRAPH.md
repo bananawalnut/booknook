@@ -18,6 +18,8 @@ The descriptions record local Mac build 2801 preserving an unread catalog throug
 
 Each update produced an unsigned operational `EventReceipt` with outbox status `pending`. External delivery remains unverified. Policy v51 granted the five temporary patch permissions. Policy v52 revoked all five and preserved the 328 earlier rules. Both receivers matched v52. The verifier retained its key and expiry. [Revocation evidence](devgraph-20261128-applied-evidence.json)
 
+The subsequent SDK 0.4.2/app 2802 source audit and repaired attachment/export tests are recorded in [delivery](DELIVERY.md) and [source evidence](native-storage-042-evidence.json). They are later than the five exact descriptions approved above. No further grants or Work mutations were made for that source checkpoint.
+
 ## Tracking checkpoint — 2026-11-25
 
 Eight description-only changes were signed through the configured native integration and independently read back. Each preserves its complete prior description; titles, priorities and lifecycle are unchanged. Project/booknook retains the same 24 children and existing delivery parent. All 25 checked records retain inherited membership in Arena/castalia.

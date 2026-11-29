@@ -211,42 +211,7 @@ impl Desk {
             .to_lowercase();
         let kind = content::ContentKind::from_extension(&kind)?;
         let mut store = self.lock()?;
-        restore::recover(&mut store)?;
-        let mut state = store.load()?;
-        let revision = state.revision;
-        if !state.books.contains_key(&book_id) {
-            return Err(NativeError::Failure {
-                message: "Book/edition missing".into(),
-            });
-        }
-        let asset = content::import(&store.root, &bytes, kind)?;
-        if !state
-            .editions
-            .values()
-            .any(|e| e.book_id == book_id && e.assets.iter().any(|a| a.id == asset.id))
-        {
-            // No edition equivalence is inferred from attaching a file to a literary work.
-            let edition_id = format!("{}:content:{}", book_id, asset.sha256);
-            state.editions.insert(
-                edition_id.clone(),
-                booknook_core::model::Edition {
-                    id: edition_id.clone(),
-                    book_id: book_id.clone(),
-                    identifiers: vec![],
-                    language: None,
-                    assets: vec![asset],
-                },
-            );
-            state
-                .books
-                .get_mut(&book_id)
-                .unwrap()
-                .edition_ids
-                .push(edition_id);
-        }
-        state.revision += 1;
-        store.save(revision, &state)?;
-        Ok(serde_json::to_string(&state)?)
+        restore::attach(&mut store, &book_id, &bytes, kind, None, |_| Ok(()))
     }
     pub fn asset_directory(&self, asset_id: String) -> Result<String> {
         let store = self.lock()?;
@@ -269,7 +234,18 @@ impl Desk {
     pub fn export_archive(&self, path: String) -> Result<()> {
         let mut store = self.lock()?;
         edit_journal::recover(&mut store)?;
-        let state = store.load()?;
+        // Initialize any legacy social tables before establishing the read snapshot.
+        // Asset originals are immutable and checksum-verified, so release the WAL reader
+        // before opening content files or writing the destination.
+        let (state, social) = {
+            let snapshot = social_bridge::archive_read_transaction(&mut store.connection)?;
+            let state = store::Store::load_from(&snapshot)?;
+            #[cfg(test)]
+            social_bridge::export_tests::after_read("library");
+            let social = social_bridge::export_bundle(&snapshot)?;
+            snapshot.commit()?;
+            (state, social)
+        };
         let mut assets = std::collections::BTreeMap::new();
         let mut encoded_total = 0usize;
         for asset in state.editions.values().flat_map(|e| &e.assets) {
@@ -308,7 +284,7 @@ impl Desk {
             schema: "booknook.portable-export.v1".into(),
             state,
             assets,
-            social: Some(social_bridge::export_bundle(&store.connection)?),
+            social: Some(social),
         };
         portable::write_atomic(Path::new(&path), &archive, booknook_core::MAX_JSON_BYTES)
     }

@@ -1,0 +1,50 @@
+{
+  "schema": "booknook.swift-source-qualification.v1",
+  "candidate_sdk": "0.4.2",
+  "candidate_app_build": "2026112802",
+  "base_commit": "571353a67cccaa928ee81952fa65d185e0ef6f56",
+  "scope": "source-linked macOS development smoke, default repository script entry points",
+  "actual_commands": {
+    "build": {
+      "exit": 0,
+      "log_sha256": "612732460b563c887606bab2aca64162c78287549c8347b31c8b340c45a9535e"
+    },
+    "full": {
+      "exit": 0,
+      "log_sha256": "182acfacfcbdea775d6de4975772e65e501730fe17dc43615bef0a2d8aa52808"
+    },
+    "reader-ink-anchor": {
+      "exit": 0,
+      "log_sha256": "aab889f5e0dc980e50de6370829c303a28c8d9370cf65c92107c4602ca9d4fe0"
+    },
+    "mac-sidebar-layout": {
+      "exit": 0,
+      "log_sha256": "5ce6ce29a9ce57a9681c159cabc4fd2ef24983e3c8736ceaa4080ffb1ec4033c"
+    }
+  },
+  "native_library": {
+    "kind": "Normal non-test development static library from the integration-test build",
+    "sha256": "57d554a7c5bbea948543ea2b76865da9bc13038598e0019b0e5b2c3c9df06d94"
+  },
+  "executable_sha256": "eed270c5e53d3e770c44e015a742de88340fb65850e3339a8b9fe65d1c6d5c43",
+  "source_unchanged_during_run": true,
+  "minimum_free_bytes": [
+    4343250944,
+    4816154624
+  ],
+  "required_reserve_bytes": 2281701376,
+  "private_verification_sha256": "a8ad197769955c2f5079d15c767e9ba894e342fe93b5766307e08c332e6d7b73",
+  "sha256_by_repository_path": {
+    "apps/apple/BookNook/Models.swift": "25918c85d1b4f750906e30afa004240645406a1ad9279ae018922b098ee9f894",
+    "tests/DeskStartupAcceptance.swift": "c05f94dc4c7e0aa56fb2d186c6e149707fb137373a012dcc0b91ae194d8420f1",
+    "scripts/test-ui-workflows.sh": "a7f74e243265a958e3ae798c1ca0d87f9d17b56ee25528480f53ad73ebd896c8",
+    "Cargo.toml": "13bc4f793537814df21a2c0f66d3ae115fb5ee6b881092ec9bc7eb6b443d6af7",
+    "Cargo.lock": "924807e573c356833c05616463e6b1e3a48e3a7b58e4919af5c995b6e5fdb552"
+  },
+  "separate_comparator_proof": "startup-book-order-evidence.json",
+  "limits": [
+    "Source-linked development execution, not a Release app or extracted SDK package",
+    "No normal installed app or personal data interaction",
+    "No iPad, Simulator, physical input, minimum-OS or live-account qualification"
+  ]
+}

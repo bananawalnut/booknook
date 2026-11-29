@@ -1,0 +1,117 @@
+{
+  "schema": "booknook.native-storage-qualification.v1",
+  "candidate_sdk": "0.4.2",
+  "candidate_app_build": "2026112802",
+  "base_commit": "571353a67cccaa928ee81952fa65d185e0ef6f56",
+  "platform": "arm64 macOS",
+  "baseline": {
+    "sdk_version": "0.4.1",
+    "attachment_tests_failed": 3,
+    "observed": "A real deferred SQLite foreign-key rejection at COMMIT leaves a new EPUB directory through both entry points and changes a shared existing MOBI derivative. Library state remains unchanged.",
+    "export_tests_failed": 2,
+    "interleavings": [
+      "A complete restore commits on a second Desk after the library SELECT",
+      "A complete restore commits after social_state SELECT but before the remaining social tables"
+    ],
+    "export_observed": "The parsed export combines records from different committed revisions.",
+    "instrumentation": "Frozen original code with test-only barriers inserted after the original SELECT boundaries; no changed production transaction semantics."
+  },
+  "repair": {
+    "attachments": "Connection checks, state update and same-volume asset staging/promotion share one SQLite IMMEDIATE writer. Exact commit marker distinguishes already-referenced derivative repair from rollback.",
+    "exports": "A typed deferred transaction captures library, social state, bindings, binding history and pending envelopes together. The WAL reader ends before checksumming immutable originals and atomic bounded destination write.",
+    "diagnostics": "Retain the original attachment error on ordinary rollback. If recovery also fails, report both failures without deleting unrelated files."
+  },
+  "candidate_checks": {
+    "native_tests_passed": 168,
+    "native_tests_failed": 0,
+    "ignored_declarations": 5,
+    "ignored_scope": "Subprocess helper and explicitly opt-in relay/HTTP(S) acceptance; ignored declarations do not establish live qualification.",
+    "new_focused_checks": [
+      "Direct and provider EPUB COMMIT refusal leave the asset tree unchanged, then retry succeeds",
+      "Previously referenced MOBI shared by two editions retains its exact old derivative on COMMIT refusal and repairs it on success",
+      "Stale provider settings are rejected before mutation",
+      "SIGKILL before and after attachment COMMIT, then unrelated edit and reopen, uses the commit marker correctly",
+      "Unknown staging-path obstruction is preserved while both primary and recovery errors remain visible",
+      "Both deterministic export interleavings return the complete earlier snapshot, followed by the complete committed restore"
+    ],
+    "clippy": "PASS --all-targets -D warnings",
+    "formatting": "PASS cargo fmt --all --check",
+    "license_inventory": "PASS 375 all-feature packages; zero missing license declarations",
+    "initial_candidate_nonpass": "Full suite caught changed MOBI mismatch text; the repair retains the original attachment diagnostic. The original test/assertion was unchanged and the full final suite passed."
+  },
+  "compatibility": {
+    "public_interfaces": "unchanged",
+    "portable_formats": "unchanged",
+    "ontology": "unchanged at0.5.0",
+    "private_journal": "New reader accepts earlier bare restore plans and new attachment-marker envelopes. Finish interrupted attachment recovery with the new reader before using an older native SDK.",
+    "external_locked_packages": "unchanged in root and relay probe locks",
+    "license_inventory_sha256": "b27395cdff883546ea3d1a14419ab7a94549322808cafb9271beaae1f963fc7a"
+  },
+  "phase_receipts": {
+    "red-attach": {
+      "exit": 101,
+      "receipt_sha256": "7edf1b77d7725ec4135d87bb4996757e47bb87c36841643fd44dc16974c57742",
+      "log_sha256": "c8f8f173e32af15ae6ce9bbbd8b9de6c9e94152ae76ef63a76dfa038bf6a2233"
+    },
+    "red-export": {
+      "exit": 101,
+      "receipt_sha256": "aff21da625e3f25078101bc443cfb3b0e14050192c6d69071c1dacdea0140ab1",
+      "log_sha256": "5c789c130b40a751d9f79281b312bf8abe7560c100fb4ac052dfba980d994048"
+    },
+    "green-attach": {
+      "exit": 0,
+      "receipt_sha256": "f04e96e2a12edcc909b9531595c2fdf656b4c9215029892d04c537dee32bf6b5",
+      "log_sha256": "7d608fb2463fb534daf78411e4d4ac59900742b1500a361474d3c2afe3c53098"
+    },
+    "green-export": {
+      "exit": 0,
+      "receipt_sha256": "9fd83f71c9886a5ffeb818e2a20472c5561b75836b61270f22449613d50cb6db",
+      "log_sha256": "5ff4d9983df292af4916a997b676fe6edef5f8089116209dd41b4fcec2d8ca1d"
+    },
+    "green-crash": {
+      "exit": 0,
+      "receipt_sha256": "64f7a35982c53cf3748cbc191264969664e2dc31a905bbaa12284779f82fad81",
+      "log_sha256": "e811311a2fb5386415b00d7ee54ddeea6b6d111099153edfdd00a870577246df"
+    },
+    "green-obstruction": {
+      "exit": 0,
+      "receipt_sha256": "fc775b76a546faf908f152bc8e72501b45e4720d76680b754ec22b7769627ff9",
+      "log_sha256": "5989294fb0df88c418a2d3ce748c4132b33398ebb48f596572c8fd393203d2d2"
+    },
+    "green-native": {
+      "exit": 101,
+      "receipt_sha256": "f933e1813dbd52834dabafe41cee60717a27b7578fc016558bdb29015069e90c",
+      "log_sha256": "a8a0bb73e48a15f3c57e16595cc3af73c6198b88ca0d1177be82e3fac9f33ef3"
+    },
+    "final-native": {
+      "exit": 0,
+      "receipt_sha256": "9fec83f6db80fb0bce582c23109e695088837cf70f26f8af998681e938431565",
+      "log_sha256": "e7f04a37816d6475292e46fde647770e600182ec4ef96e97d4a1e03a63e4a848"
+    },
+    "final-clippy": {
+      "exit": 0,
+      "receipt_sha256": "1937a9ee740a921f2ccc62214a3daa878d3ebd33d1ae6d6619d075a5556ca66b",
+      "log_sha256": "4be72ea2d59a9f910ed9aca18dc79e68b4ef2c9996ddaf63d23c0ce2aa86d623"
+    }
+  },
+  "sha256_by_repository_path": {
+    "crates/native/src/attachment.rs": "beaf1b25a4635476d70e743e4c70ae9f3b1dd18c20fc67fe170843248d888bdc",
+    "crates/native/src/restore.rs": "51fd80b65f8caa0abe34ac836cb19ae9114b69b68c578978985e1fd6ba5e5688",
+    "crates/native/src/restore_tests.rs": "f96b2a4c9a36a2f51ba2a32ea5a6b7f7cd76b48bc7df8fc2fa5b52e8a3f88258",
+    "crates/native/src/lib.rs": "e1d161594c2422344101387ccdbea7e04f4dafcd5dd7a71c30b324cde3a5629e",
+    "crates/native/src/provider_bridge.rs": "5708f139c3ec3279f379e5f9b0c8931acb484ce279b1d0f9c000c9645d6c04cf",
+    "crates/native/src/social_bridge.rs": "b324f6c9a66fabb62e12113b19044240ba180da3addec8c77a67b0ad6e1cb19f",
+    "crates/native/src/export_tests.rs": "819aa5b341efa4131902192d69e30b12054b00780063321b08c48779b4f46cdb",
+    "crates/native/src/store.rs": "bd8d8f698ac8ce8b13e4360d90b664f42f87341b769f6ba6e312b668d7f1fd68",
+    "crates/native/tests/provider_composition.rs": "f402f243d89862e6ec5764f1659f7da3c019a45853a99ab58621df397ffc2ead",
+    "Cargo.toml": "13bc4f793537814df21a2c0f66d3ae115fb5ee6b881092ec9bc7eb6b443d6af7",
+    "Cargo.lock": "924807e573c356833c05616463e6b1e3a48e3a7b58e4919af5c995b6e5fdb552",
+    "tests/relay-read-probe/Cargo.lock": "7eb736e1342a8a16590a9945deb460d659814bbd58815001752e033f426d21b7"
+  },
+  "limits": [
+    "Source-linked macOS tests; separate extracted Release consumers and public delivery remain required",
+    "Ordinary-return and reopen recovery, not full isolation for readers already holding filesystem paths; an in-flight MOBI derivative can be briefly visible",
+    "Sudden power loss, minimum supported OS, iPad runtime/hardware, live account and remote peer acceptance remain unqualified"
+  ],
+  "publication": "SDK0.4.1 stage preserved and superseded without publication; SDK0.4.2 not yet packaged or published"
+}

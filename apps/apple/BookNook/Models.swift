@@ -355,7 +355,11 @@ actor DeskRepository {
     private var flushRequested = false
     private var flushTask: Task<Void, Never>?
     private var flushToken = UUID()
-    var books: [LibraryBook] { (state?.books.values.map { $0 } ?? []).sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending } }
+    static func libraryOrder(_ lhs: LibraryBook, _ rhs: LibraryBook) -> Bool {
+        let order = lhs.title.localizedCaseInsensitiveCompare(rhs.title)
+        return order == .orderedSame ? lhs.id < rhs.id : order == .orderedAscending
+    }
+    var books: [LibraryBook] { state?.books.values.sorted(by: Self.libraryOrder) ?? [] }
     var book: LibraryBook? { selectedBookId.flatMap { state?.books[$0] } }
     var notebook: Notebook? { selectedNotebookId.flatMap { state?.notebooks[$0] } }
     var readerAttachments: [ReaderAttachment] {

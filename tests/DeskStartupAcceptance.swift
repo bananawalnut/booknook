@@ -27,6 +27,7 @@ private final class StartupFailureProbe: @unchecked Sendable {
 @MainActor func testDeskStartup() async throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent("booknook-startup-" + UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: root) }
+    try await testEquivalentBookTitles(in: root.appendingPathComponent("equivalent-titles"))
     try await testPassiveReadingHistory(in: root.appendingPathComponent("passive"))
     let probe = StartupOpenProbe()
     let repository = DeskRepository(directory: root, openServices: { try probe.open($0, $1) })
@@ -124,4 +125,39 @@ private final class StartupFailureProbe: @unchecked Sendable {
     await reopened.open()
     precondition(reopened.selectedBookId == book.id && reopened.selectedNotebookId == latest)
     precondition(reopened.state!.passes.count == 2 && reopened.state!.revision == currentRevision)
+}
+
+@MainActor private func testEquivalentBookTitles(in root: URL) async throws {
+    let rows = ["101,Shared Title,First,to-read", "102,shared title,Second,to-read"]
+    var expectedIDs: [String]?
+    for (index, order) in [rows, Array(rows.reversed())].enumerated() {
+        let directory = root.appendingPathComponent(String(index))
+        let model = DeskModel(repository: DeskRepository(directory: directory))
+        await model.open()
+        let csv = "Book Id,Title,Author,Exclusive Shelf\n" + order.joined(separator: "\n") + "\n"
+        try await model.perform(["op": "import_goodreads", "at": 1, "csv": csv])
+        let byID = model.books.sorted { $0.id < $1.id }
+        precondition(byID.count == 2 && byID[0].id != byID[1].id)
+        precondition(byID[0].title.localizedCaseInsensitiveCompare(byID[1].title) == .orderedSame)
+        // Assert the comparison directly so the original title-only predicate
+        // always fails, even when Dictionary happens to enumerate in ID order.
+        precondition(DeskModel.libraryOrder(byID[0], byID[1]) && !DeskModel.libraryOrder(byID[1], byID[0]))
+        let ids = byID.map(\.id)
+        precondition(model.books.map(\.id) == ids && (expectedIDs == nil || expectedIDs == ids))
+        expectedIDs = ids
+        for id in ids { try await model.selectBook(id) }
+        precondition(model.state!.notebooks.count == 2 && model.state!.passes.count == 2)
+
+        func assertColdOpen(_ expected: String) async {
+            let revision = model.state!.revision
+            let cold = DeskModel(repository: DeskRepository(directory: directory))
+            await cold.open()
+            precondition(cold.selectedBookId == expected && cold.notebook?.bookId == expected)
+            precondition(cold.state!.revision == revision && cold.state!.passes.count == 2 && cold.state!.notebooks.count == 2)
+        }
+        await assertColdOpen(ids[0])
+        try await model.perform(["op": "update_book", "book_id": ids[1], "title": byID[1].title,
+                                 "shelf": "currently-reading", "rating": NSNull(), "review": ""])
+        await assertColdOpen(ids[1])
+    }
 }
