@@ -7,9 +7,11 @@ A native reading notebook for macOS and iPad, backed by open Rust, Swift and WAS
 
 The implementation includes an offline reading desk, rich TextKit editing, EPUB, PDF, and legacy MOBI6 reading and annotation, character interpretation history, imports, Castalia consent, approved encrypted device transfers, Nostr social workflows, and reviewed RSS/Atom settings with offline publications. **It is not a qualified production release:** live Kindle/Audible/Castalia access, current physical input/accessibility, remote social/device sync and minimum-OS runtime checks remain open. Unavailable integrations return explicit errors. See [delivery status](docs/DELIVERY.md), the [full-plan acceptance matrix](docs/PLAN-ACCEPTANCE.md), [validation](docs/VALIDATION.md), the [decision log](docs/DECISIONS.md), the [UX review](docs/UX-REVIEW.md), and [DevGraph work tracking](docs/DEVGRAPH.md).
 
-**App preview 0.2.1 build 2026112803 is published.** On iPadOS Simulator 18.6, the stock welcome and titled Add buttons measured **6.10:1** contrast. Add stayed disabled with an empty title and opened the reading desk after a title was entered. All eight public downloads matched. The separate 820×400 layout test failed three assertions, and the maximum-text case did not run at publication. The normal Mac installation remains build 2801 and the physical iPad installation remains build 1802. [Download app preview](https://github.com/bananawalnut/booknook/releases/tag/v0.2.1-app-preview.20261128.03) · [Release evidence](docs/app-2026112803-public-preview-evidence.json) · [Contrast measurements](docs/prominent-button-contrast-evidence.json)
+**App preview 0.2.1 build 2026112803 is published.** On iPadOS Simulator 18.6, the stock welcome and titled Add buttons measured **6.10:1** contrast. Add stayed disabled with an empty title and opened the reading desk after a title was entered. All eight public downloads matched. The separate 820×400 layout test failed three assertions, and the maximum-text case did not run at publication. The normal Mac is now build 2803; the last verified physical iPad installation remains build 1802. [Download app preview](https://github.com/bananawalnut/booknook/releases/tag/v0.2.1-app-preview.20261128.03) · [Release evidence](docs/app-2026112803-public-preview-evidence.json) · [Contrast measurements](docs/prominent-button-contrast-evidence.json)
 
-November 28 local Mac build **2026112801** preserves unread history during restore and startup. The normal Mac app passed restore, cold reopen, character history and long-note typing/undo checks with the personal library preserved. [Mac acceptance](docs/macos-2801-workflow-evidence.json) · [History repair](docs/passive-reading-history-evidence.json) · [Source-linked Swift evidence](docs/swift-042-source-evidence.json)
+On November 29, the normal Mac installation was updated to published build **2026112803**. The native file-picker restore, EPUB and Margin display, character history, software typing/paste and undo/redo checks passed with a separate synthetic desk. The personal library was preserved and reopened with one normal process and no QA-library connections. [Current Mac acceptance](docs/macos-2803-workflow-evidence.json)
+
+Earlier November 28 local Mac build **2026112801** preserves unread history during restore and startup. The normal Mac app passed restore, cold reopen, character history and long-note typing/undo checks with the personal library preserved. [Mac acceptance](docs/macos-2801-workflow-evidence.json) · [History repair](docs/passive-reading-history-evidence.json) · [Source-linked Swift evidence](docs/swift-042-source-evidence.json)
 
 SDK **0.4.2** is published for Rust, Swift and JavaScript/WebAssembly. Native attachments roll back on a refused commit and recover on reopen after interruption. Portable export reads the library and social records from one SQLite snapshot. The release uses the audited Nostr patch versions. All 16 public downloads matched the reviewed archives and supporting files. SDK 0.4.1 remains an unpublished historical stage. [Download SDK 0.4.2](https://github.com/bananawalnut/booknook/releases/tag/v0.4.2-sdk-preview.20261128) · [Release evidence and checksums](docs/sdk-042-public-preview-evidence.json) · [Dependency qualification](docs/nostr-patch-qualification-evidence.json)
 
@@ -111,15 +113,17 @@ The [profile-file repair](docs/profile-import-file-evidence.json) originated at 
 
 The earlier iPad acceptance check [updated the normal app in place to 0.2.1 (2026111601)](docs/ipad-2026111601-install-evidence.json) on the connected iPad. The existing local database was unchanged before launch, and no orientation commands were sent. [Normal launch passed](docs/ipad-2026111601-launch-evidence.json) after Apple developer-profile trust was confirmed. The existing empty library remained unchanged; hands-on iPad checks are still open.
 
-**macOS — reading desk**
+**macOS — stock welcome, build 2803**
 
-![Book Nook macOS reading desk with a Margin note and character card alongside an EPUB](docs/screenshots/macos-current.jpg)
+![Book Nook build 2803 native Mac welcome screen with warm paper and sidebar navigation](docs/screenshots/macos-welcome-2803.jpg)
+
+[Earlier Mac reading desk, build 2801](docs/screenshots/macos-current.jpg) shows a synthetic EPUB, Margin note and character card.
 
 **iPad — stock welcome, build 2803 (Simulator)**
 
 ![Book Nook build 2803 stock iPad welcome with warm paper and a legible green action button](docs/screenshots/ipad-welcome-2803.png)
 
-The Mac screenshot shows the verified normal build **2026112801** with a synthetic reading desk. The iPad image is an unmodified stock-app capture from published build **2026112803** on Simulator; the physical iPad remains at build 1802. [Capture details](docs/screenshots/README.md)
+Both current images show the actual published build **2026112803**. The Mac capture shows the normal app’s empty-library welcome in its inactive appearance; the iPad image is an unmodified stock-app Simulator capture. The physical iPad remains at its last verified build 1802. [Capture details](docs/screenshots/README.md)
 
 ## Run the native apps
 

@@ -4,29 +4,30 @@
   "app_version": "0.2.1",
   "normal_app_targets": true,
   "alternate_ui_host": false,
-  "sample_data": "Mac: The Quiet Library EPUB, a Margin note and character card in a synthetic desk. iPad: the unmodified stock welcome screen with an empty local library.",
+  "sample_data": "Current Mac and iPad images show stock empty-library welcome screens. The retained historical Mac reading-desk image uses only a synthetic EPUB, Margin note and character card.",
   "private_user_data_published": false,
   "physical_ipad_capture": false,
   "captures": [
     {
       "platform": "macOS",
-      "image": "macos-current.jpg",
+      "image": "macos-welcome-2803.jpg",
       "format": "JPEG",
-      "sha256": "ce5baf9dbc2d9dd32e5c86b7d2b0f194ffa2a00cc794dade1123c84a3ae8c4f2",
+      "sha256": "e64ecc3b36e539d3ff6261c9d77ec03c01153227e7dffdb7c72011c1930658c9",
       "width": 2640,
       "height": 1720,
       "bundle_id": "org.booknook.desktop",
       "configuration": "Release",
-      "executable_sha256": "a404b8ada6a2b07291a0b224e97e9cfbfaeb7e5cc3808128de0a3a01676e9652",
-      "environment": "macOS 26.4.1, native app window",
-      "app_source_revision": "56e32325f950a991c04eb0e5cd9278f4c23ae36d",
-      "capture_receipt_sha256": "c5aee2a945ea7c426bfe44f447e7a757698e1119c46ce04c1e681329b79b61ea",
-      "original_image_sha256": "b3a8014827b8569e2d5e17e3199c41a69a4ee8ffb7bd7510ac1a09354033f3f2",
-      "image_processing": "EXIF, Photoshop and comment metadata removed; JPEG image/scan segments and ICC profile preserved byte for byte.",
-      "app_build": "2026112801",
-      "captured_on": "2026-11-28",
-      "source_build": "Local Release from committed source using independently qualified SDK 0.4.1 static library",
-      "root_visual_review": true
+      "executable_sha256": "ac6e7eb703eed0ae7afdf4c4adfb54a44b35b3b147c3b24a82b95e8d419df0fd",
+      "environment": "macOS 26.4.1, actual native app window, inactive appearance",
+      "app_source_revision": "a07c79e8d88a7e2bd8193056de44c0d965245b07",
+      "capture_receipt_sha256": "ae10f17df05af0ff4737314ce9331b0781fe9a38e0db6a8bacdf5459a5af8c30",
+      "original_image_sha256": "e06ec3cf52ba5732b9c78e88dab39d781ee345864713da2550d7356a5d968a2e",
+      "image_processing": "EXIF/XMP, Photoshop and comment metadata removed. Compressed image/scan segments and ICC profile preserved byte for byte.",
+      "app_build": "2026112803",
+      "captured_on": "2026-11-29",
+      "source_build": "Published Release Mac archive, installed at the normal application path",
+      "root_visual_review": true,
+      "acceptance_scope": "Stock empty-library welcome appearance only; this capture does not measure enabled-label contrast or qualify a reading-desk workflow."
     },
     {
       "platform": "iPad",
@@ -52,8 +53,8 @@
       "acceptance_scope": "Current stock welcome/Add controls only. No constrained host, largest-text or physical iPad pass is implied."
     }
   ],
-  "source_equivalence": "Mac: exact independently verified local build 2801. iPad: exact published build 2803 Release archive. Each current image records its source, executable and capture hash; the earlier build2502 reader image is retained as historical.",
-  "scope": "Actual Release apps: synthetic Mac workspace and stock iPad Simulator welcome. Normal installations, physical input, accessibility and constrained-host layout have separate evidence.",
+  "source_equivalence": "Both current images use the exact published build 2803 Release apps. Each image records its source, executable and capture hash. Earlier reading-desk captures remain explicitly historical.",
+  "scope": "Actual Release app windows: installed Mac welcome and stock iPad Simulator welcome. Workflow, physical input, accessibility and constrained-host layout have separate evidence.",
   "latest_public_build": "2026112803",
   "latest_public_source_revision": "a07c79e8d88a7e2bd8193056de44c0d965245b07",
   "historical_captures": [
@@ -74,6 +75,27 @@
       "app_build": "2026112502",
       "captured_on": "2026-11-25",
       "root_visual_review": true
+    },
+    {
+      "platform": "macOS",
+      "image": "macos-current.jpg",
+      "format": "JPEG",
+      "sha256": "ce5baf9dbc2d9dd32e5c86b7d2b0f194ffa2a00cc794dade1123c84a3ae8c4f2",
+      "width": 2640,
+      "height": 1720,
+      "bundle_id": "org.booknook.desktop",
+      "configuration": "Release",
+      "executable_sha256": "a404b8ada6a2b07291a0b224e97e9cfbfaeb7e5cc3808128de0a3a01676e9652",
+      "environment": "macOS 26.4.1, native app window",
+      "app_source_revision": "56e32325f950a991c04eb0e5cd9278f4c23ae36d",
+      "capture_receipt_sha256": "c5aee2a945ea7c426bfe44f447e7a757698e1119c46ce04c1e681329b79b61ea",
+      "original_image_sha256": "b3a8014827b8569e2d5e17e3199c41a69a4ee8ffb7bd7510ac1a09354033f3f2",
+      "image_processing": "EXIF, Photoshop and comment metadata removed; JPEG image/scan segments and ICC profile preserved byte for byte.",
+      "app_build": "2026112801",
+      "captured_on": "2026-11-28",
+      "source_build": "Local Release from committed source using independently qualified SDK 0.4.1 static library",
+      "root_visual_review": true,
+      "historical_reason": "Normal Mac updated to published build 2803; retained as the earlier synthetic reading-desk capture."
     }
   ],
   "original_ipad_screenshot_sha256": "2bc04acc55a493ddb36ea38038f492605ef18fc2dc74dcc895e16d7705ddd248"

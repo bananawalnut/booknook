@@ -1,0 +1,68 @@
+{
+  "schema": "booknook.macos-native-workflow-evidence.v1",
+  "date": "2026-11-29",
+  "app": {
+    "platform": "macOS arm64",
+    "bundle_identifier": "org.booknook.desktop",
+    "version": "0.2.1",
+    "build": "2026112803",
+    "source_commit": "a07c79e8d88a7e2bd8193056de44c0d965245b07",
+    "source_tree": "940833b115e438329c819ebf9b2860998131eb15",
+    "published_mac_archive_sha256": "8f5287cba5db45b3cd3a5cf61c49f004bea86411d0fb062b0902006ceed07fe8",
+    "installed_executable_sha256": "ac6e7eb703eed0ae7afdf4c4adfb54a44b35b3b147c3b24a82b95e8d419df0fd",
+    "host": "macOS 26.4.1 (25E253), arm64",
+    "distribution": "Published development preview; linker-ad-hoc signature, not notarized"
+  },
+  "synthetic_qa": {
+    "method": "Direct observation in the installed desktop app using an isolated library",
+    "fixture_sha256": "c2c2f0900aa620de4d8c4d3b867c9c2caa8987514cf31a95782efe5f0fed5cf8",
+    "observed": [
+      "Restored the three-book synthetic portable library through the native file picker, then opened The Quiet Library EPUB beside the Margin note and character card.",
+      "Appended Q using software-driven keyboard input, observed Command-Z and Shift-Command-Z, then returned to the original Unicode note.",
+      "Pasted café and an owl emoji through native paste, observed undo and redo, then performed a final undo to restore the original note.",
+      "Inspected all three versions of the Mara character card; expanded the latest version to inspect its recorded reading position and confirmed edition alignment."
+    ],
+    "input_scope": "Software-injected keyboard and native paste. This does not establish physical keyboard, Unicode key composition or IME acceptance."
+  },
+  "personal_library_handoff": {
+    "closed_payload_verified_before_reopen": true,
+    "file_counts": {
+      "added": 0,
+      "missing": 0,
+      "changed": 0
+    },
+    "personal_library_never_replaced": true,
+    "sqlite_quick_check": "ok",
+    "normal_processes": 1,
+    "sqlite_handles_in_personal_library": 4,
+    "sqlite_handles_in_qa_library": 0,
+    "personal_ui_observation": "The normal welcome screen showed the empty personal library.",
+    "separate_qa_library_retained": true,
+    "preferences": "Restored the saved window frame after matching the recorded QA value. Preserved the current notebook width because its ownership was unverified. The final reading preferences therefore differ from the pre-QA snapshot."
+  },
+  "scope": "These checks cover software-driven input and the installed macOS app on this host. Physical keyboard, Pencil, iPad hardware, minimum-OS runtime and live account or signing-authority acceptance remain open.",
+  "evidence_sha256": {
+    "bundle_preflight": "fab333c9976d12ed4cf471a91ca518b0fef40388271bf8ba7d4a04728d96cad6",
+    "backup_and_stage": "17dd2d827d2acb414a3a1612ba11c51c0bdfbed592ff0aacdec371e7a9dab5a9",
+    "installed_bundle_exchange": "0c16496a9276ca0ef752a9e4756542a950daac1740259d221079203f7e1a1c81",
+    "isolated_launch": "e5abfa73cd65dfe8babe26c013581ce67df9f5d3b861b28fe3edf408d8f8b60b",
+    "launch_preference_classification": "be7e621a1e3f6555efe4756fdeb4822e68903aeffe8ab1b8deadf2d44dccf76a",
+    "before_personal_reopen": "2394a86943df35c1770201bc970a6925478535005f57997b6f5bb9038aba4b1c",
+    "verified_personal_reopen": "ce0ddc794e283edf26037a21fc38ac7dab83ecd4bf330c5b850c200ede692db4",
+    "completed_handoff": "8b841852fc21a98b3488dee812bbfafbb135def60e4440862461ca1fbc11aba6"
+  },
+  "screenshot": {
+    "image": "screenshots/macos-welcome-2803.jpg",
+    "sha256": "e64ecc3b36e539d3ff6261c9d77ec03c01153227e7dffdb7c72011c1930658c9",
+    "capture_receipt_sha256": "ae10f17df05af0ff4737314ce9331b0781fe9a38e0db6a8bacdf5459a5af8c30",
+    "scope": "Separate actual normal-app empty-library welcome capture after personal handoff; inactive window appearance. The earlier synthetic reading-desk capture was not retained for this build."
+  },
+  "scope_exclusions": [
+    "Physical iPad installation and input, Pencil, hardware keyboard and IME",
+    "Minimum-supported OS runtime",
+    "Live provider accounts and Castalia issuer/holder or external Wallet approval",
+    "Authorized remote relay/group/device exchange",
+    "VoiceOver and sustained-session endurance",
+    "App Store distribution and notarization"
+  ]
+}
