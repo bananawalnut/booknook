@@ -1,0 +1,78 @@
+{
+  "source": "Independent Node.js/OpenSSL Ed25519 producer; public synthetic seeds 1 and 2; ASCII canonical JSON",
+  "payload": "selected",
+  "resource_version": 7,
+  "now": 110,
+  "request": {
+    "schema": "castalia.credential-presentation-request.v2",
+    "request_bytes_base64": "eyJhY3Rpb24iOiJzb2NpYWwucHVibGlzaCIsImFjdG9yIjoiODEzOTc3MGVhODdkMTc1ZjU2YTM1NDY2YzM0YzdlY2NjYjhkOGE5MWI0ZWUzN2EyNWRmNjBmNWI4ZmM5YjM5NCIsImlkZW1wb3RlbmN5X2tleSI6InRlc3Qtb25jZSIsInBheWxvYWRfZGlnZXN0IjoiZDdjYmJiNjg4YjJlNTA2YzAyMmU5NWNlZjhjNGY2MjlhMjliOWIzNmE2ZTUwMzI0ZTcwZGZmNDY2ZGJiOTVhZiIsInJlc291cmNlX3ZlcnNpb24iOjcsInNjaGVtYSI6ImJvb2tub29rLmF1dGhvcml6ZWQtYWN0aW9uLnYxIn0=",
+    "disclosure": {
+      "title": "Publish selected content",
+      "statements": [
+        "Only the reviewed selection will leave this device."
+      ]
+    },
+    "credential": {
+      "claims": {
+        "schema": "castalia.request-credential.v1",
+        "issuer": "test-issuer",
+        "key_id": "test-key",
+        "holder_public_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+        "audience": "booknook-test",
+        "caller": {
+          "kind": "terminal",
+          "id": "booknook-test"
+        },
+        "request_digest_sha256": "e103665a62a01c2819114306ca25946c22b73ab5747694fdd0551ddfb68b83a4",
+        "disclosure_digest_sha256": "4c89bde69befb70a400390843926426a3128c015108a2524321ed5aac33e7cfe",
+        "policy_digest_sha256": "823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812",
+        "nonce": "11111111111111111111111111111111",
+        "issued_at": 100,
+        "expires_at": 220
+      },
+      "signature": "e88034d7f84825f0d4f6e1830c7e1d7ff4a7fd8d166821417d363ac99e91f92af995cd0216d42ed59acc18e5bd8d752d19abf45d2911ecad15c0ca736959f008"
+    }
+  },
+  "presentation": {
+    "schema": "castalia.credential-presentation.v2",
+    "holder_public_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+    "issuer": "test-issuer",
+    "key_id": "test-key",
+    "audience": "booknook-test",
+    "caller": {
+      "kind": "terminal",
+      "id": "booknook-test"
+    },
+    "request_digest_sha256": "e103665a62a01c2819114306ca25946c22b73ab5747694fdd0551ddfb68b83a4",
+    "credential_digest_sha256": "99d0c60f82e483e1883047f36fc7c1f0bdcb77b7ea6383b2916bc4b979d5cb32",
+    "disclosure_digest_sha256": "4c89bde69befb70a400390843926426a3128c015108a2524321ed5aac33e7cfe",
+    "nonce": "22222222222222222222222222222222",
+    "issued_at": 101,
+    "expires_at": 161,
+    "signature": "1426077aa8b1b935336c40bc5363a82b272af692cf18b8e039351cdf5385578b8712d852b950d909ba323171ef6537f8b0c0d9be8b7d2abc40f78439e5c8d90d"
+  },
+  "policy": {
+    "pins": [
+      {
+        "issuer": "test-issuer",
+        "key_id": "test-key",
+        "public_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+        "audience": "booknook-test",
+        "callers": [
+          {
+            "kind": "terminal",
+            "id": "booknook-test"
+          }
+        ]
+      }
+    ],
+    "expected_caller": {
+      "kind": "terminal",
+      "id": "booknook-test"
+    },
+    "audience": "booknook-test",
+    "actor": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+    "action": "social.publish",
+    "policy_digest": "823412d1eacb67956220e532959f0104603057c88704863ca38e7cd188fda812"
+  }
+}

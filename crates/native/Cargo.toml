@@ -15,7 +15,7 @@ bindgen = ["uniffi/cli"]
 [dependencies]
 html5ever = "=0.39.0"
 async-trait = "0.1"
-booknook-connectors = { path = "../connectors", version = "0.4.2" }
+booknook-connectors = { path = "../connectors", version = "0.4.3" }
 nostr-sdk = "0.45.7"
 tokio = { version = "1.53.3", features = ["rt-multi-thread", "time", "sync"] }
 booknook-core.workspace = true
@@ -34,7 +34,7 @@ argon2 = "0.5"
 blake3 = "1"
 unicode-normalization = "0.1"
 zeroize = { version = "1", features = ["derive"] }
-ed25519-dalek = { version = "2.2", features = ["pkcs8", "zeroize"] }
+ed25519-dalek = { version = "3.0", features = ["pkcs8", "zeroize"] }
 getrandom = "0.2"
 libc = "0.2"
 

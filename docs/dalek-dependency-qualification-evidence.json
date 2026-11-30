@@ -1,0 +1,91 @@
+{
+  "schema": "booknook.dalek-dependency-qualification.v1",
+  "date": "2026-11-29",
+  "result": "PASS_METADATA_AND_STRICT_AUDIT; HOSTED_EXECUTION_AND_PACKAGES_PENDING",
+  "candidate": {
+    "sdk": "0.4.3",
+    "native_build": "2026112901",
+    "source_parent": "8ae09352d5e512f357bb269dbfed16ca0bac9170",
+    "published": false,
+    "installed": false
+  },
+  "initial_failure": {
+    "run": 46333992418,
+    "job": 141569993995,
+    "head": "8ae09352d5e512f357bb269dbfed16ca0bac9170",
+    "step": 10,
+    "advisory": "RUSTSEC-2026-0620",
+    "locked_version": "curve25519-dalek 4.1.3",
+    "indirect_via": "ed25519-dalek 2.2.0"
+  },
+  "official_advisory": "https://rustsec.org/advisories/RUSTSEC-2026-0620.html",
+  "audit": {
+    "auditor": "cargo-audit 0.22.1",
+    "database": "https://github.com/RustSec/advisory-db",
+    "database_commit": "05e4504a7e156a2c313ce29dd5b4c15cd76ce1dc",
+    "advisory_count": 1590,
+    "ignored_ids": [],
+    "target_arch_filters": [],
+    "target_os_filters": [],
+    "severity_filter": null,
+    "summary_sha256": "64f64facd09a6a567fa8aa6656015faedc147c38b189fc51593ec7eb16a3dc05",
+    "locks": {
+      "root": {
+        "path": "Cargo.lock",
+        "sha256": "767569c76519a024e107f52c5805f93105fa2eff26fe7299aa656b127d4e50a4",
+        "packages": 380,
+        "crypto_versions": {
+          "curve25519-dalek": "5.1.0",
+          "ed25519-dalek": "3.0.0"
+        },
+        "exit_code": 0,
+        "vulnerabilities": 0,
+        "unsound": 0,
+        "yanked": 0,
+        "unmaintained": 3
+      },
+      "relay-read-probe": {
+        "path": "tests/relay-read-probe/Cargo.lock",
+        "sha256": "39ffc4e8b47f68d454e6d8af992a925749b28464361617ad1cad0049f8f0c903",
+        "packages": 260,
+        "crypto_versions": {
+          "curve25519-dalek": "5.1.0",
+          "ed25519-dalek": "3.0.0"
+        },
+        "exit_code": 0,
+        "vulnerabilities": 0,
+        "unsound": 0,
+        "yanked": 0,
+        "unmaintained": 2
+      }
+    }
+  },
+  "compatibility": {
+    "retained_features": [
+      "native pkcs8",
+      "native zeroize",
+      "strict Castalia verification"
+    ],
+    "fixed_independent_fixture": "../crates/core/tests/fixtures/independent-v2-receipt.json",
+    "fixture_sha256": "34ef3fd25b6820532731c7a39396c23fa41a127831c1378cb69136e3fc3c4a38",
+    "generator": "Node.js/OpenSSL with public synthetic seeds 1 and 2",
+    "fixture_regeneration": "PASS exact 3345 bytes",
+    "rust_execution": "PENDING hosted workflow; no local compilation at current disk capacity",
+    "recovery": "Existing encrypted Castalia custody fixture retained unchanged"
+  },
+  "inventory": {
+    "packages": 380,
+    "missing_license_declarations": 0,
+    "sha256": "f75c8cba12e22dde4fc1b324d94ef4f9dd145edc819c90d5ae19cb85dc6ad1d5",
+    "retained_package_rows_unchanged": 362,
+    "mirrors": 6
+  },
+  "metadata_checks": [
+    "cargo fmt --all --check",
+    "git diff --check",
+    "node --check independent-v2-receipt.cjs",
+    "48 package resources verified",
+    "offline workspace metadata: all four crates 0.4.3"
+  ],
+  "scope": "No changed signing contracts, ontology, saved data or runtime application code. Replacement package, Rust/native/WASM execution and live qualification remain separate. Original release assets and publication-time evidence are retained."
+}

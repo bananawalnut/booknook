@@ -4,6 +4,8 @@ This audit keeps the original native MVP and SDK scope intact. A passing source 
 
 ## Current qualification checkpoint — 2026-11-29
 
+Fresh dependency qualification reopened after RUSTSEC-2026-0620 was published. SDK 0.4.3/native 2901 are unpublished repair candidates. Both candidate locks pass the strict fresh audit; hosted compatibility and replacement-package delivery remain pending. [Advisory and repair](dalek-advisory-20261129.md)
+
 The normal Mac now runs the exact published build 2803. Its isolated native walkthrough passed portable restore, EPUB/Margin display, character-card history and software typing/paste with undo/redo. The personal library was preserved and reopened, with one normal process and no QA-library connections. Current captures label the build and environment of each image. This adds installed-app evidence; live accounts and Castalia custody, authorized remote peers/device exchange, physical iPad input, minimum-supported runtime, VoiceOver and sustained-session acceptance remain open. [Mac 2803](macos-2803-workflow-evidence.json) · [Current captures](screenshots/README.md)
 
 ## Publication qualification checkpoint — 2026-11-28

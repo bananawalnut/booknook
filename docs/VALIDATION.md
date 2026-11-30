@@ -2,6 +2,8 @@
 
 ## Current release validation
 
+The November 29 automatic run for `8ae0935` failed its fresh dependency audit on RUSTSEC-2026-0620. The SDK 0.4.3/native 2901 candidate passes a new strict two-lock audit with the patched curve version; hosted runtime tests and replacement package qualification are pending. The published release results below retain their original dates and scope. [Current advisory](dalek-advisory-20261129.md) · [Repair evidence](dalek-dependency-qualification-evidence.json)
+
 SDK 0.4.2 passed its exact-source workflow and receiving checks. Four extracted Rust crates passed 384 tests with six optional tests skipped. The opt-in localhost relay passed separately. Installed npm, Chrome WASM and the extracted macOS Swift consumer passed, and all 16 public assets matched. [SDK 0.4.2 evidence](sdk-042-public-preview-evidence.json)
 
 Native source `a07c79e` passed both automatic Contracts jobs. All three received archives were independently inspected and all eight public assets matched. On iPadOS Simulator 18.6 the stock welcome/Add method passed once with zero failures or skips, at 6.10:1 enabled contrast. The separate constrained host failed three assertions and the largest text case had not run at publication. The overall UI run ended in failure. At publication the verified normal installations were Mac 2801 and physical iPad 1802. The subsequent normal Mac 2803 checks are recorded below; the last verified physical iPad build remains 1802. [App 2803 evidence](app-2026112803-public-preview-evidence.json) · [Native source CI](https://github.com/bananawalnut/booknook/actions/runs/46224229657) · [Contrast evidence](prominent-button-contrast-evidence.json)

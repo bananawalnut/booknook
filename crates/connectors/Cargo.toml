@@ -19,7 +19,7 @@ tokio = { version = "1.53.3", features = ["macros", "rt-multi-thread", "net", "i
 [dev-dependencies]
 base64.workspace = true
 hex.workspace = true
-ed25519-dalek = "2.2"
+ed25519-dalek = "3.0"
 
 tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
 rcgen = { version = "=0.14.7", default-features = false, features = ["crypto", "ring"] }

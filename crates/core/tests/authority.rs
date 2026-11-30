@@ -136,3 +136,22 @@ fn membership_changes_require_exact_fresh_owner_approval() {
     assert!(group.moderators.is_empty());
     assert!(social::update_members(&mut group, &change, &auth, 110).is_err());
 }
+
+#[test]
+fn independent_v2_receipt_keeps_existing_signatures_and_canonical_bytes() {
+    // Frozen independently signed bytes catch shared signer/verifier migration mistakes.
+    let vector: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/independent-v2-receipt.json")).unwrap();
+    let request = canonical(&vector["request"]).unwrap();
+    let presentation = canonical(&vector["presentation"]).unwrap();
+    let policy: AuthorityPolicy = serde_json::from_value(vector["policy"].clone()).unwrap();
+    verify_receipt(&request, &presentation, &policy, b"selected", 7, 110).unwrap();
+    let (generated_request, generated_presentation, generated_policy) =
+        receipt(b"selected", "social.publish", 7);
+    assert_eq!(generated_request, request);
+    assert_eq!(generated_presentation, presentation);
+    assert_eq!(
+        canonical(&generated_policy).unwrap(),
+        canonical(&policy).unwrap()
+    );
+}
