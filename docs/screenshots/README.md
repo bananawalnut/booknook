@@ -1,6 +1,6 @@
 # Native app screenshots
 
-The current images show actual native Book Nook **0.2.1 build 2026112803 Release apps**, using the published archives. Neither is rendered by the constrained QA host.
+The current images show actual native Book Nook **0.2.1 build 2026112803 Release apps**, using the published archives. The newer public preview is build 2901; no new capture or installation is implied. Neither is rendered by the constrained QA host.
 
 | Screenshot | Build | Visible data | Environment |
 | --- | --- | --- | --- |

@@ -53,10 +53,10 @@
       "acceptance_scope": "Current stock welcome/Add controls only. No constrained host, largest-text or physical iPad pass is implied."
     }
   ],
-  "source_equivalence": "Both current images use the exact published build 2803 Release apps. Each image records its source, executable and capture hash. Earlier reading-desk captures remain explicitly historical.",
+  "source_equivalence": "Both current captures use exact published build 2803 Release apps. The latest public preview is 2901 and has no new capture or installation claim. Each retained image keeps its original source, executable and capture hash.",
   "scope": "Actual Release app windows: installed Mac welcome and stock iPad Simulator welcome. Workflow, physical input, accessibility and constrained-host layout have separate evidence.",
-  "latest_public_build": "2026112803",
-  "latest_public_source_revision": "a07c79e8d88a7e2bd8193056de44c0d965245b07",
+  "latest_public_build": "2026112901",
+  "latest_public_source_revision": "5b3af9926a167d5666896509983d600b4b7e5928",
   "historical_captures": [
     {
       "platform": "iPad",

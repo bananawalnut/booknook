@@ -4,11 +4,11 @@ The portable document and social contracts live in Rust. The reference apps use 
 
 ## Development preview and Rust compatibility
 
-**Current dependency qualification:** SDK 0.4.3 is an unpublished repair candidate for the new Curve25519 advisory. Hosted compatibility tests and replacement package delivery remain pending. [Advisory status](dalek-advisory-20261129.md)
+**Current dependency qualification:** SDK 0.4.3 is published with ed25519-dalek 3.0.0 and the patched curve25519-dalek 5.1.0 in both supplied lockfiles. Exact-source CI, independent receiving and all 16 anonymous public downloads passed. [Advisory status](dalek-advisory-20261129.md) · [Release evidence](sdk-043-public-preview-evidence.json)
 
-SDK **0.4.2** is published as a GitHub prerelease. Native direct and provider attachments stage files under the SQLite writer lock and record a commit marker, including when regenerating an already-referenced MOBI reader. Portable export reads the library and social metadata from one SQLite snapshot, then checks the original content before writing the destination atomically. All 16 public downloads matched their reviewed hashes. [Download SDK 0.4.2](https://github.com/bananawalnut/booknook/releases/tag/v0.4.2-sdk-preview.20261128) · [Release evidence and checksums](sdk-042-public-preview-evidence.json)
+SDK **0.4.3** is published as a GitHub prerelease. Native direct and provider attachments stage files under the SQLite writer lock and record a commit marker, including when regenerating an already-referenced MOBI reader. Portable export reads the library and social metadata from one SQLite snapshot, then checks the original content before writing the destination atomically. All 16 public downloads matched their reviewed hashes. [Download SDK 0.4.3](https://github.com/bananawalnut/booknook/releases/tag/v0.4.3-sdk-preview.20261129) · [Release evidence and checksums](sdk-043-public-preview-evidence.json)
 
-The four extracted Rust packages passed 384 tests with six optional tests skipped. The independent localhost relay test also passed when run explicitly. The installed npm package passed CommonJS, ESM and TypeScript checks, and Chrome ran 14 checks against its web WASM. The extracted Swift package passed six attachment and restore cases on arm64 macOS, plus provider reimport and ISBN history checks. Static inspection covered all three Apple slices. The 343 upstream path occurrences in the macOS library were confined to 143 objects byte-identical to distributed Rust compiler objects. Both lockfiles passed the fresh audit with nostr 0.45.8 and nostr-sdk 0.45.7. The Damus probe observed no frames. [Dependency qualification](nostr-patch-qualification-evidence.json) · [Producer and consumer evidence](sdk-042-public-preview-evidence.json)
+The four extracted Rust packages passed 385 tests with six optional declarations ignored; the independent localhost relay test passed when run explicitly. Installed npm CommonJS/ESM and TypeScript consumers passed, alongside 14 actual Chrome WASM checks. The extracted Swift package passed six attachment/restore cases on arm64 macOS, provider reimport and ISBN-history checks. All three Apple slices received static inspection. Fresh review identified 343 public compiler path occurrences in 143 complete macOS objects byte-identical to the official Rust compiler objects; both iOS slices had no matches. The strict audit passed both locks. Physical input, live issuer/accounts, remote peers and minimum-OS execution remain separate. [SDK 0.4.3 evidence](sdk-043-public-preview-evidence.json)
 
 The earlier **0.4.1** stage remains bound to its original source and receipts and is superseded without publication. Its restore-only qualification did not cover the subsequently reproduced attachment or export interleavings. SDK **0.4.1** repaired native restore consistency. It checks the destination before changing live assets, journals same-volume file promotion with the SQLite transaction, and recovers interrupted operations on reopen. The focused tests cover ordinary refusal, actual COMMIT failure, shared assets, stale MOBI repair and process termination before/after commit. Published SDK 0.4.0 remains immutable. [Candidate evidence](restore-atomicity-evidence.json)
 
@@ -46,15 +46,15 @@ The maintained Nostr SDK **0.45.6** removes the unmaintained relay pool and perm
 
 The receiving-lock audit JSON preserves its 17:22 UTC audit-only observation: its consumer-execution field says pending because execution had not yet begun. That historical status is superseded by the completed six-command receiving result in [final public-preview evidence](security-020-public-preview-evidence.json); the original audit evidence remains unchanged.
 
-The examples use the published SDK 0.4.2 archives. Local package scripts build and test the same package formats. The GitHub prerelease provides the download and installation artifacts.
+The examples use the published SDK 0.4.3 archives. Local package scripts build and test the same package formats. The GitHub prerelease provides the download and installation artifacts.
 
 ## Rust notebook storage
 
-The published SDK 0.4.2 packages include a faster-hex dependency backport selecting heapless 0.9.4. Cargo applies patches from the consuming workspace. After extracting all four matching `.crate` archives into one directory, initialize their verified workspace with:
+The published SDK 0.4.3 packages include a faster-hex dependency backport selecting heapless 0.9.4. Cargo applies patches from the consuming workspace. After extracting all four matching `.crate` archives into one directory, initialize their verified workspace with:
 
 ```sh
-cp booknook-core-0.4.2/sdk-workspace.toml Cargo.toml
-cp booknook-core-0.4.2/Cargo.lock Cargo.lock
+cp booknook-core-0.4.3/sdk-workspace.toml Cargo.toml
+cp booknook-core-0.4.3/Cargo.lock Cargo.lock
 cargo test --locked --workspace --all-targets
 ```
 
@@ -88,7 +88,7 @@ Interrupted attachment recovery uses a private native journal and SQLite commit 
 
 UniFFI generates `apps/apple/Generated/booknook_native.swift` and its C header/module map. `scripts/build-apple.sh` regenerates these from the actual Rust library. `Desk` is the native reference composition; it accepts a local directory and exposes commands, snapshots, imports, history, custody, social and synchronization operations. Invoke disk, cryptography and network work outside the main actor, as the reference app's `DeskRepository` does.
 
-For an independent app, download `booknook-swift-sdk-0.4.2.tar.gz` from the SDK prerelease, then add its extracted directory as a local Swift Package. You can also build the archive with `scripts/package-swift.sh`. `BookNookNative` exposes the Rust bridge, `BookNookServices` provides asynchronous provider composition, and `CastaliaNative` supplies reusable custody, secure-storage and consent coordination. It includes arm64 macOS, iOS device and iOS Simulator slices, generated Swift and headers. Its consumer check extracts the actual archive before linking; the package does not depend on the reference app's source tree.
+For an independent app, download `booknook-swift-sdk-0.4.3.tar.gz` from the SDK prerelease, then add its extracted directory as a local Swift Package. You can also build the archive with `scripts/package-swift.sh`. `BookNookNative` exposes the Rust bridge, `BookNookServices` provides asynchronous provider composition, and `CastaliaNative` supplies reusable custody, secure-storage and consent coordination. It includes arm64 macOS, iOS device and iOS Simulator slices, generated Swift and headers. Its consumer check extracts the actual archive before linking; the package does not depend on the reference app's source tree.
 
 Local command results contain `state` and `result`. Use IDs returned by `result` rather than searching by display title. Keep an editor draft until a throwing save acknowledges persistence. Custody unlock does not authorize a publication: use the prepared disclosure and explicit consent lifecycle. Do not infer operational permission from a directory identity or a Nostr signature.
 
@@ -214,7 +214,7 @@ SDK 0.4.0 adds portable ISBN history for Goodreads catalog editions. Query `isbn
 
 ## Complete portable exports
 
-The native export envelope is the public Rust `booknook_core::portable_archive::PortableArchive` contract. Its wire version remains `booknook.portable-export.v1`. SDK 0.4.2 accepts domain state versions v1 through v5. The `assets` map stores original base64 bytes by asset ID. Optional `social` retains social state, transport binding and history proofs, and pending relay events. Portable protocol manifest v4 adds v5 ISBN history alongside v4 notebook order. Earlier published contracts remain available. [Current portable manifest](../ontology/portable/v4/manifest.json) · [Notebook order edition](../ontology/portable/v3/manifest.json) · [First portable edition](../ontology/portable/v1/manifest.json)
+The native export envelope is the public Rust `booknook_core::portable_archive::PortableArchive` contract. Its wire version remains `booknook.portable-export.v1`. SDK 0.4.3 accepts domain state versions v1 through v5. The `assets` map stores original base64 bytes by asset ID. Optional `social` retains social state, transport binding and history proofs, and pending relay events. Portable protocol manifest v4 adds v5 ISBN history alongside v4 notebook order. Earlier published contracts remain available. [Current portable manifest](../ontology/portable/v4/manifest.json) · [Notebook order edition](../ontology/portable/v3/manifest.json) · [First portable edition](../ontology/portable/v1/manifest.json)
 
 Rust `portable_archive::parse` and `roundtrip`, native/Swift `validate_portable_archive` / `validatePortableArchive`, and WASM `validate_portable_archive` consume the **original JSON**. They reject duplicate and unknown fields, unsupported versions, missing/corrupt referenced assets, invalid social structures and forged pending relay signatures under the existing 128 MiB envelope bound. Original asset encodings and embedded signed request, presentation and event strings are retained. Outer JSON whitespace, property order, and ordinary domain defaults may normalize; never sign the normalized envelope as if it were the original bytes. Legacy omitted `social` and omitted social `binding_history` remain accepted. Unreferenced v1 asset entries remain retained without being interpreted, preserving the previous envelope contract.
 

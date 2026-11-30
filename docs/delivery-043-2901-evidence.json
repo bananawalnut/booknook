@@ -1,0 +1,75 @@
+{
+  "schema": "booknook.sdk-native-delivery-checkpoint.v1",
+  "date": "2026-11-29",
+  "result": "PUBLISHED_DEVELOPMENT_PREVIEWS; DEFERRED_QUALIFICATION_OPEN",
+  "source_commit": "5b3af9926a167d5666896509983d600b4b7e5928",
+  "source_tree": "06f41a6ea9615dbb7655edde34f998b0434df46b",
+  "source_ci": {
+    "run": 46335752806,
+    "attempt": 1,
+    "portable_job": 141575592530,
+    "apple_job": 141575592315,
+    "result": "PASS"
+  },
+  "independent_receiver": {
+    "run": 46339404913,
+    "source": "59f56642c38ba5facf97e818c92d18a3fce78b51",
+    "jobs": {
+      "native": 141587222932,
+      "apple": 141587223225,
+      "portable": 141587223271
+    },
+    "result": "PASS_ALL_THREE",
+    "compact_sha256": "ae3fa737e54456b870ae4d266bc5adcf44158239903fc631b940e71685d958b9",
+    "fresh_owner_adjudication_sha256": "12c88458d01910a86ce600759fe848ff804867b039fcf9da23bec30dd2fd606d"
+  },
+  "publications": {
+    "sdk": {
+      "version": "0.4.3",
+      "release_id": 462879945,
+      "tag": "v0.4.3-sdk-preview.20261129",
+      "assets": 16,
+      "bytes": 156771164,
+      "anonymous_downloads": "PASS",
+      "prior_release_count": 50,
+      "prior_asset_count": 513,
+      "receipt_sha256": "b05dac42a269f241207a0a3ecb2bb914f8a3f8de9a1fe57ddea721aae3fb64af",
+      "evidence": "sdk-043-public-preview-evidence.json"
+    },
+    "native": {
+      "build": "2026112901",
+      "release_id": 462883795,
+      "tag": "v0.2.1-app-preview.20261129.01",
+      "assets": 8,
+      "bytes": 39686840,
+      "anonymous_downloads": "PASS",
+      "prior_release_count": 51,
+      "prior_asset_count": 529,
+      "receipt_sha256": "dcfe279eff129bcb91346d770a763e99306638586def5a46df004b4eb17ac24b",
+      "evidence": "app-2026112901-public-preview-evidence.json"
+    }
+  },
+  "temporary_branch": {
+    "name": "validation/independent-043-2901",
+    "deleted_exact_sha": "59f56642c38ba5facf97e818c92d18a3fce78b51",
+    "lease_guarded": true,
+    "remote_absence_verified": true,
+    "remote_heads_after_cleanup": [
+      "main"
+    ],
+    "local_branches": [
+      "main"
+    ],
+    "registered_worktrees": 1,
+    "stashes": 0,
+    "cleanup_receipt_sha256": "03ddc39ff7e9293b7dccd88b3aabb478f8ef19a9137b0b545cc90f5ad537fba7"
+  },
+  "normal_installations": {
+    "mac_build": "2026112803",
+    "last_verified_physical_ipad_build": "2026111802",
+    "changed_during_publication": false
+  },
+  "deferred_checks": "DEFERRED-QUALIFICATION.md",
+  "production_mvp_complete": false,
+  "devgraph_grants_or_Work_writes": false
+}

@@ -1,0 +1,218 @@
+{
+  "schema": "booknook.hosted-native-preview-evidence.v1",
+  "result": "PUBLISHED_NATIVE_ARCHIVES_AND_ANONYMOUS_DOWNLOADS_VERIFIED",
+  "app": {
+    "version": "0.2.1",
+    "build": "2026112901",
+    "source_commit": "5b3af9926a167d5666896509983d600b4b7e5928",
+    "source_tree": "06f41a6ea9615dbb7655edde34f998b0434df46b",
+    "tag": "v0.2.1-app-preview.20261129.01",
+    "tag_target_type": "commit",
+    "release_id": 462883795,
+    "release_url": "https://github.com/bananawalnut/booknook/releases/tag/v0.2.1-app-preview.20261129.01",
+    "prerelease": true,
+    "make_latest": false,
+    "published_at": "2026-11-30T03:34:24Z"
+  },
+  "archives": {
+    "mac": {
+      "name": "booknook-mac-arm64-development-0.2.1.tar.gz",
+      "bytes": 15598636,
+      "sha256": "0f758ecf5e6ce4bddaae8d0c3db11a4c7167c5d715b8d5ce8e4b0252148bcd09",
+      "version": "0.2.1",
+      "build": "2026112901",
+      "bundle_identifier": "org.booknook.desktop",
+      "executable": "Contents/MacOS/BookNookMac",
+      "executable_sha256": "9192cc788ee35582bd885639e002187ac2d0233d0f4df683d1315921f0bcf468",
+      "architecture": "arm64",
+      "platform": "MACOS",
+      "declared_minimum_os": "14.0",
+      "signature": "linker-ad-hoc",
+      "bundled_files": 108,
+      "bundled_ontology_files": 100
+    },
+    "ipad-sim": {
+      "name": "booknook-ipad-sim-arm64-development-0.2.1.tar.gz",
+      "bytes": 12051726,
+      "sha256": "7246d19c20bee1eefbb9f3d845050f1b9ffb3b9cf2cd5f4f4b423dc810b3dc80",
+      "version": "0.2.1",
+      "build": "2026112901",
+      "bundle_identifier": "org.booknook.ipad",
+      "executable": "BookNookPad",
+      "executable_sha256": "ad6227fdd03c5dd0ce017244f249c2855564ba4a2f38eea28aeb7e2f169153f3",
+      "architecture": "arm64",
+      "platform": "IOSSIMULATOR",
+      "declared_minimum_os": "17.0",
+      "signature": "bundle-ad-hoc",
+      "bundled_files": 109,
+      "bundled_ontology_files": 100
+    },
+    "ipad-device": {
+      "name": "booknook-ipad-device-arm64-development-0.2.1.tar.gz",
+      "bytes": 11825904,
+      "sha256": "07e59a13cfda3909e1b4362595622e4b33a1b2013f1d775bac00d31d7cad841c",
+      "version": "0.2.1",
+      "build": "2026112901",
+      "bundle_identifier": "org.booknook.ipad",
+      "executable": "BookNookPad",
+      "executable_sha256": "87650897d5a9a8da53861545028ad50815f35d11e680c29cf69b806451abc6a4",
+      "architecture": "arm64",
+      "platform": "IOS",
+      "declared_minimum_os": "17.0",
+      "signature": "unsigned",
+      "bundled_files": 108,
+      "bundled_ontology_files": 100
+    }
+  },
+  "build_provenance": {
+    "configuration": "Release",
+    "workspace_version": "0.4.3",
+    "source_ci": {
+      "run": 46335752806,
+      "attempt": 1,
+      "jobs": {
+        "apple": 141575592315,
+        "portable": 141575592530
+      },
+      "conclusion": "success"
+    },
+    "native_producer": {
+      "artifact": 15340124212,
+      "attempt": 1,
+      "bytes": 39684350,
+      "job": 141578226319,
+      "run": 46336588994,
+      "sha256": "ef336f2b6d30242fae79fae07c46e9a82640b2064a015b7d59a758fa3945ad29"
+    },
+    "independent_receiver": {
+      "attempt": 1,
+      "jobs": {
+        "apple": 141587223225,
+        "native": 141587222932,
+        "portable": 141587223271
+      },
+      "run": 46339404913,
+      "source": "59f56642c38ba5facf97e818c92d18a3fce78b51",
+      "tree": "6cb719243477e775fbfc25e437673992b6b286c1"
+    },
+    "independent_native_job": 141587222932,
+    "sdk_qualification": {
+      "published_release_id": 462879945,
+      "source_commit": "5b3af9926a167d5666896509983d600b4b7e5928",
+      "sdk_producer_run": 46336586539,
+      "swift_static_review": "Archive-specific review classified the matched compiler objects against their public upstream originals."
+    },
+    "public_content_checked": true,
+    "workflow_urls": {
+      "source_ci": "https://github.com/bananawalnut/booknook/actions/runs/46335752806",
+      "native_producer": "https://github.com/bananawalnut/booknook/actions/runs/46336588994",
+      "sdk_producer": "https://github.com/bananawalnut/booknook/actions/runs/46336586539",
+      "independent_receiver": "https://github.com/bananawalnut/booknook/actions/runs/46339404913",
+      "independent_native_job": "https://github.com/bananawalnut/booknook/actions/runs/46339404913/job/141587222932"
+    }
+  },
+  "public_downloads": {
+    "anonymous_https": true,
+    "verified_at": "2026-11-30T03:34:46.271797+00:00",
+    "count": 8,
+    "bytes": 39686840,
+    "assets": {
+      "BUILD-PROVENANCE.json": {
+        "id": 810952820,
+        "bytes": 59243,
+        "sha256": "278d68e7427458b9fb010f8c567d9de6aaa69ef7cbc7eb5081a1350bca4dfb84",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261129.01/BUILD-PROVENANCE.json"
+      },
+      "README.md": {
+        "id": 810952640,
+        "bytes": 3636,
+        "sha256": "fb3d55074d34e9aba500b846f0062b663c01e1e1e494a22ebf421b79d5ca07ae",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261129.01/README.md"
+      },
+      "RELEASE-MANIFEST.json": {
+        "id": 810952420,
+        "bytes": 3554,
+        "sha256": "b7647cb25813b9c849a51780806e625c837646aa4a374898f681b4c5b1949404",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261129.01/RELEASE-MANIFEST.json"
+      },
+      "SHA256SUMS": {
+        "id": 810952218,
+        "bytes": 503,
+        "sha256": "e240ce8f84041bd746e8a282b682e6f4747f6ab3db7be246f6d2a62ae82794ff",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261129.01/SHA256SUMS"
+      },
+      "VERIFICATION.json": {
+        "id": 810952989,
+        "bytes": 143638,
+        "sha256": "e9a0bf5e164ab76fdcab9e8ad8fa95436ff7aaa133de49d4edc1feea413f568d",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261129.01/VERIFICATION.json"
+      },
+      "booknook-ipad-device-arm64-development-0.2.1.tar.gz": {
+        "id": 810953181,
+        "bytes": 11825904,
+        "sha256": "07e59a13cfda3909e1b4362595622e4b33a1b2013f1d775bac00d31d7cad841c",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261129.01/booknook-ipad-device-arm64-development-0.2.1.tar.gz"
+      },
+      "booknook-ipad-sim-arm64-development-0.2.1.tar.gz": {
+        "id": 810953450,
+        "bytes": 12051726,
+        "sha256": "7246d19c20bee1eefbb9f3d845050f1b9ffb3b9cf2cd5f4f4b423dc810b3dc80",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261129.01/booknook-ipad-sim-arm64-development-0.2.1.tar.gz"
+      },
+      "booknook-mac-arm64-development-0.2.1.tar.gz": {
+        "id": 810953709,
+        "bytes": 15598636,
+        "sha256": "0f758ecf5e6ce4bddaae8d0c3db11a4c7167c5d715b8d5ce8e4b0252148bcd09",
+        "url": "https://github.com/bananawalnut/booknook/releases/download/v0.2.1-app-preview.20261129.01/booknook-mac-arm64-development-0.2.1.tar.gz"
+      }
+    },
+    "same_draft_and_public_asset_ids": true,
+    "earlier_releases_preserved": 51,
+    "earlier_assets_preserved": 529,
+    "earlier_drafts_preserved": 2,
+    "included_published_sdk_release_id": 462879945,
+    "included_held_2802_draft_id": 462061432
+  },
+  "runtime_scope": {
+    "qualification": "Build 2901 received static archive inspection on all three targets. The independent receiver compared the 100 bundled ontology files, licenses, executables and signatures with the frozen source and producer records.",
+    "apple_gui_source": "Only apps/apple/project.yml changed under apps/apple between the 2803 and 2901 product commits.",
+    "runtime_for_this_build": "unverified",
+    "last_verified_normal_mac_build": "2026112803",
+    "last_verified_physical_ipad_build": "2026111802",
+    "distribution": "The Mac archive carries a linker ad-hoc signature. The Simulator archive targets arm64 iPad Simulator. The unsigned device archive requires provisioning and signing.",
+    "open_checks": [
+      "Build 2901 GUI execution and installation",
+      "Minimum-OS execution",
+      "Physical iPad, hardware keyboard and Pencil",
+      "VoiceOver and physical accessibility checks",
+      "Live source accounts and operational authority",
+      "Remote exchange"
+    ]
+  },
+  "receipt_sha256": {
+    "asset_map": "75a843ae91d053a06f79bfdd48f3821e23e130b445be4040107a204d4040d6f6",
+    "native_manifest": "b7647cb25813b9c849a51780806e625c837646aa4a374898f681b4c5b1949404",
+    "release_notes": "84c402636ae49b78d8e648f451496aff190b3f43800ce6333ff2adedca45de84",
+    "draft_readback": "7a315d19bda299812306deb7a60d104d12aa53513955a8eb7ef08ad00a5d7ac4",
+    "publication": "dea0dfb5db1be9dbc03d093ce6422dbfcc4fd56c051114939ca9def2e48bbd78",
+    "public_actual_downloads": "dcfe279eff129bcb91346d770a763e99306638586def5a46df004b4eb17ac24b",
+    "historical_inventory": "b4c2213dd69fa8ad4537e1397d55e039b9bb8936a5652f0c057029827eebb6f6",
+    "contracts_terminal": "d8661e4b119eacde474899daeb6ab26bded63e8ac299640fe3637de350c3f384",
+    "sdk_terminal": "73599e4047a9c4ca8d07028d0832945a3a857a504402bd2d5a2045fed2eb0c5d",
+    "native_terminal": "6c592eaae8c4d500492573604822f8e58b264ad5900d6c125d864cab271c7e59",
+    "receiver_terminal": "198d50a8f4314820ce90b1eb438645dd875f7a352dbb825506dfb04f09e03c5a",
+    "compact": "ae3fa737e54456b870ae4d266bc5adcf44158239903fc631b940e71685d958b9",
+    "adjudication": "12c88458d01910a86ce600759fe848ff804867b039fcf9da23bec30dd2fd606d",
+    "audit": "64f64facd09a6a567fa8aa6656015faedc147c38b189fc51593ec7eb16a3dc05",
+    "audit_step": "44e321e6a163d44cb6369b24cc2c60b46078dcee3aa623f18798a73e35182977",
+    "independent_native_report": "490e43ff568afc33c1741b98c6f3d829fa9143e052c4f6943468e6bbc5bd7e55"
+  },
+  "related_evidence": {
+    "sdk_release": "sdk-043-public-preview-evidence.json",
+    "dependency_qualification": "dalek-dependency-qualification-evidence.json",
+    "earlier_normal_mac": "macos-2803-workflow-evidence.json",
+    "earlier_ipad_simulator": "constrained-uikit-2803-evidence.json",
+    "physical_ipad": "app-2026111802-public-preview-evidence.json",
+    "open_qualification": "DEFERRED-QUALIFICATION.md"
+  }
+}
